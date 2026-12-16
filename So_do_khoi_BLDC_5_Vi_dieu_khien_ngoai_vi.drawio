@@ -1,0 +1,118 @@
+<mxfile host="Electron" type="device" version="24.7.17">
+  <diagram id="Vi_dieu_khien_ngoai_vi" name="Vi_dieu_khien_ngoai_vi">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="620" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z_in" value="TÍN HIỆU ĐO &amp;amp; ĐỒNG HỒ" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="266" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="z_mcu" value="VI ĐIỀU KHIỂN STM32F405RGT6 (LQFP-64)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="580" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="z_out" value="NGOẠI VI &amp;amp; PHẦN CỨNG BÊN NGOÀI" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="904" y="10" width="255" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="s_i" value="&lt;b&gt;Đo dòng 3 pha&lt;/b&gt;&lt;br&gt;3× MS8311 (G = 30,51)&lt;br&gt;PA2 (A), PA1 (B), PA0 (C)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="52" width="238" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_v3" value="&lt;b&gt;Đo áp 3 pha HS1–3&lt;/b&gt;&lt;br&gt;Phân áp 56 kΩ / 2 kΩ&lt;br&gt;PC3, PC2, PC1 (lọc 100 pF)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="146" width="238" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_vdc" value="&lt;b&gt;Đo áp bus V&lt;sub&gt;IN&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;Phân áp 56 kΩ / 2 kΩ&lt;br&gt;PC0 (AN_IN, lọc 10 nF)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="240" width="238" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_t" value="&lt;b&gt;Đo nhiệt độ MOSFET&lt;/b&gt;&lt;br&gt;NTC 10 kΩ R80 / R81&lt;br&gt;PA3 (ADC_TEMP, 2,2 µF)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="334" width="238" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s_clk" value="&lt;b&gt;Thạch anh &amp;amp; Nguồn sạch&lt;/b&gt;&lt;br&gt;Y1 = 8 MHz (PH0/PH1, 12 pF)&lt;br&gt;L2 10 µH + 1 µF → VDDA" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="496" width="238" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="adc" value="&lt;b&gt;ADC 12-bit&lt;br&gt;(ADC1 / ADC2 / ADC3)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Đồng bộ TRGO từ TIM1:&lt;br&gt;lấy mẫu 3 dòng đồng thời&lt;br&gt;&lt;br&gt;Các kênh quét khác:&lt;br&gt;áp bus V&lt;sub&gt;IN&lt;/sub&gt;, áp 3 pha,&lt;br&gt;nhiệt độ MOSFET" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="322" y="52" width="184" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="rcc" value="&lt;b&gt;Hệ xung nhịp PLL&lt;br&gt;&amp;amp; Nguồn lõi&lt;/b&gt;&lt;br&gt;8 MHz → 168 MHz&lt;br&gt;VCAP1/2: 2× 2,2 µF" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="322" y="496" width="184" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="&lt;b&gt;Lõi CPU&lt;br&gt;Cortex-M4F&lt;/b&gt;&lt;br&gt;168 MHz, FPU&lt;br&gt;&lt;br&gt;Ngắt ADC 15 kHz:&lt;br&gt;FOC + Observer&lt;br&gt;+ PLL + SVPWM&lt;br&gt;&lt;br&gt;Vòng nền ChibiOS:&lt;br&gt;Bảo vệ, Soft-Latch,&lt;br&gt;USB-CDC, LED" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="534" y="52" width="146" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="tim1" value="&lt;b&gt;TIM1 (PWM bù)&lt;/b&gt;&lt;br&gt;PA8–PA10 (H1–3)&lt;br&gt;PB13–PB15 (L1–3)&lt;br&gt;15 kHz + dead-time" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="706" y="52" width="156" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio" value="&lt;b&gt;GPIO điều khiển&lt;/b&gt;&lt;br&gt;PC12: MCU_SHUTDOWN&lt;br&gt;PB5: LED xanh&lt;br&gt;PB6: LED đỏ" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="706" y="200" width="156" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="usb" value="&lt;b&gt;USB 2.0 FS&lt;/b&gt;&lt;br&gt;PA11 (DM), PA12 (DP)&lt;br&gt;Cổng COM ảo CDC" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="706" y="356" width="156" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="swd" value="&lt;b&gt;Cổng SWD&lt;/b&gt;&lt;br&gt;PA13 (SWDIO)&lt;br&gt;PA14 (SWCLK)&lt;br&gt;NRST (C13 100 nF)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;dashed=1;dashPattern=2 3;" vertex="1" parent="1">
+          <mxGeometry x="706" y="484" width="156" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="drv" value="&lt;b&gt;3× IC lái nửa cầu&lt;br&gt;IRS21867S (U4 – U6)&lt;/b&gt;&lt;br&gt;Nhận 6 xung PWM 3,3 V&lt;br&gt;Lái 6× CRST030N10N" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="52" width="224" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="sl_led" value="&lt;b&gt;Khóa nguồn mềm &amp;amp; LED&lt;/b&gt;&lt;br&gt;Q5 (SS8050) → Q2 (AO3401A)&lt;br&gt;LED D4 (Đỏ), D5 (Xanh)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="200" width="224" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pc" value="&lt;b&gt;USB Type-C (J2)&lt;/b&gt;&lt;br&gt;R1/R2 = 5,1 kΩ (CC1/CC2)&lt;br&gt;↔ Máy tính (ESC Monitor)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="356" width="224" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="prog" value="&lt;b&gt;Đầu nạp ST-Link&lt;/b&gt;&lt;br&gt;Header J1 / J21&lt;br&gt;(chỉ dùng khi nạp / gỡ lỗi)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;dashed=1;dashPattern=2 3;" vertex="1" parent="1">
+          <mxGeometry x="920" y="484" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s_i" target="adc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.361;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s_v3" target="adc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.622;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s_vdc" target="adc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_6" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.883;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s_t" target="adc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s_clk" target="rcc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_8" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.346;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="adc" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_9" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.927;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="rcc" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_10" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.104;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="core" target="tim1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.385;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="core" target="gpio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.673;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="core" target="usb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.915;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="core" target="swd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="tim1" target="drv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gpio" target="sl_led">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="usb" target="pc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="swd" target="prog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_15" value="6 PWM" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;align=center;verticalAlign=middle;spacing=0;fontStyle=0;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="864" y="82" width="54" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="l_18" value="D±" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;align=center;verticalAlign=middle;spacing=0;fontStyle=0;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="874" y="380" width="34" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

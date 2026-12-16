@@ -1,0 +1,88 @@
+<mxfile host="Electron" type="device" version="24.7.17">
+  <diagram id="So_do_khoi_Monitor" name="So_do_khoi_Monitor">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="624" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z_esc" value="BỘ ĐIỀU KHIỂN&lt;br&gt;BLDC (V8014SVER03)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="48" width="174" height="562" as="geometry" />
+        </mxCell>
+        <mxCell id="z_sw" value="PHẦN MỀM GIÁM SÁT ESC MONITOR (C++ / Qt 5.15 – TRÊN MÁY TÍNH)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="256" y="10" width="704" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="z_op" value="NGƯỜI VẬN HÀNH" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="986" y="48" width="173" height="562" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" value="&lt;b&gt;Firmware VESC 6.06&lt;/b&gt;&lt;br&gt;STM32F405RGT6&lt;br&gt;Gửi gói telemetry&lt;br&gt;khi nhận yêu cầu" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="114" width="146" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="exe" value="&lt;b&gt;Thực thi lệnh&lt;/b&gt;&lt;br&gt;Đọc/ghi Flash, đo R&amp;amp;L,&lt;br&gt;Detect FOC, dừng khẩn" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="382" width="146" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="rx" value="&lt;b&gt;1. Lớp Truyền thông&lt;/b&gt;&lt;br&gt;Tự dò cổng COM ảo,&lt;br&gt;tách khung &amp;amp; kiểm tra&lt;br&gt;CRC-16 (CCITT)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="276" y="114" width="166" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="dec" value="&lt;b&gt;2. Lớp Giải mã&lt;/b&gt;&lt;br&gt;Tách V&lt;sub&gt;DC&lt;/sub&gt; (pin 10S 36 V),&lt;br&gt;I&lt;sub&gt;pha&lt;/sub&gt;, I&lt;sub&gt;pin&lt;/sub&gt;, i&lt;sub&gt;d&lt;/sub&gt;, i&lt;sub&gt;q&lt;/sub&gt;, RPM,&lt;br&gt;T&lt;sub&gt;MOSFET&lt;/sub&gt;, mã lỗi" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="472" y="114" width="166" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="gui" value="&lt;b&gt;3. Giao diện Qt 5.15 (2 trang)&lt;/b&gt;&lt;br&gt;&lt;b&gt;GIÁM SÁT:&lt;/b&gt; đồng hồ 36 V (30–42 V),&lt;br&gt;đồ thị thời gian thực, cảnh báo&lt;br&gt;&lt;b&gt;BẢO TRÌ:&lt;/b&gt; Detect R&amp;amp;L, Detect FOC,&lt;br&gt;nạp/sao lưu .xml, xem log" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="668" y="98" width="274" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="log" value="&lt;b&gt;4. Ghi nhật ký dữ liệu&lt;/b&gt;&lt;br&gt;Xuất tệp .csv và .txt&lt;br&gt;(tốc độ ~20 mẫu/giây)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="472" y="256" width="166" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="cmd" value="&lt;b&gt;5. Bộ tạo lệnh điều khiển&lt;/b&gt;&lt;br&gt;Đọc/ghi tham số motor, Detect R&amp;amp;L,&lt;br&gt;Detect All FOC, đặt dòng/tốc độ,&lt;br&gt;lệnh dừng khẩn cấp" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="668" y="382" width="274" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="pack" value="&lt;b&gt;6. Đóng gói khung VESC&lt;/b&gt;&lt;br&gt;Header (0x02/0x03) + độ dài&lt;br&gt;+ payload + CRC-16 + 0x03" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="276" y="382" width="166" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="poll" value="&lt;b&gt;Bộ định thời hỏi dữ liệu&lt;/b&gt;&lt;br&gt;Gửi COMM_GET_VALUES&lt;br&gt;mỗi 50 ms (20 Hz)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="276" y="514" width="166" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="see" value="&lt;b&gt;Quan sát &amp;amp; Đánh giá&lt;/b&gt;&lt;br&gt;Thông số pin 36 V (10S),&lt;br&gt;đồ thị dòng/tốc độ,&lt;br&gt;trạng thái bảo vệ" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="114" width="145" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="&lt;b&gt;Thao tác điều khiển&lt;/b&gt;&lt;br&gt;Kết nối COM, đo R&amp;amp;L,&lt;br&gt;Detect FOC, ghi log,&lt;br&gt;dừng khẩn cấp" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="382" width="145" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="fw" target="rx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_6" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="rx" target="dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_7" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dec" target="gui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_8" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dec" target="log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_9" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gui" target="see">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_10" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="act" target="cmd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="cmd" target="pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="pack" target="exe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="poll" target="pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_3" value="&lt;b&gt;USB-C&lt;/b&gt;&lt;br&gt;COM ảo&lt;br&gt;115200 bps" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="184" y="266" width="70" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="l_5" value="Số liệu" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="190" y="138" width="60" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="l_13" value="Lệnh" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="190" y="406" width="60" height="16" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

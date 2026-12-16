@@ -1,0 +1,70 @@
+<mxfile host="Electron" type="device" version="24.7.17">
+  <diagram id="Logic_bao_ve" name="Logic_bao_ve">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="570" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="z_t" value="TẦNG 1: BẢO VỆ NHIỆT ĐỘ MOSFET (NTC 10 kΩ R80 → PA3)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1149" height="174" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_v" value="TẦNG 2: BẢO VỆ ĐIỆN ÁP PIN LI-ION 10S – 36 V (PHÂN ÁP 56 kΩ/2 kΩ → PC0)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="200" width="1149" height="174" as="geometry"/>
+        </mxCell>
+        <mxCell id="in_t" value="&lt;b&gt;Đo nhiệt độ MOSFET&lt;/b&gt;&lt;br&gt;NTC 10 kΩ (PA3)&lt;br&gt;Kiểm tra ở vòng nền 1 kHz" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="28" y="48" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_t0" value="&lt;b&gt;70 °C ≤ T &amp;lt; 90 °C&lt;/b&gt;&lt;br&gt;(V&lt;sub&gt;TEMP&lt;/sub&gt; = 2,69 – 2,92 V)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="332" y="48" width="290" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_t0" value="&lt;b&gt;Giảm giới hạn dòng tuyến tính&lt;/b&gt;&lt;br&gt;Hệ số giảm = (90 − T) / (90 − 70)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="688" y="48" width="452" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_t1" value="&lt;b&gt;T ≥ 90 °C&lt;/b&gt;&lt;br&gt;(V&lt;sub&gt;TEMP&lt;/sub&gt; ≥ 2,92 V)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="332" y="116" width="290" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_t1" value="&lt;b&gt;Ngắt ngay 6 xung PWM TIM1, báo lỗi&lt;/b&gt;&lt;br&gt;Mã lỗi 5: Quá nhiệt MOSFET (FAULT_CODE_OVER_TEMP_FET)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="688" y="116" width="452" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="in_v" value="&lt;b&gt;Đo điện áp bus V&lt;sub&gt;DC&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;Phân áp k&lt;sub&gt;V&lt;/sub&gt; = 29 (PC0)&lt;br&gt;Kiểm tra ở vòng nền 1 kHz" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="28" y="238" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_v0" value="&lt;b&gt;30 V ≤ V&lt;sub&gt;DC&lt;/sub&gt; &amp;lt; 32 V&lt;/b&gt;&lt;br&gt;(Pin 10S yếu, sắp cạn)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="332" y="238" width="290" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_v0" value="&lt;b&gt;Giảm giới hạn dòng xả về 0 A&lt;/b&gt;&lt;br&gt;Chống sụt áp đột ngột và bảo vệ tuổi thọ cell Li-ion 10S" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="688" y="238" width="452" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_v1" value="&lt;b&gt;V&lt;sub&gt;DC&lt;/sub&gt; &amp;lt; 30 V hoặc V&lt;sub&gt;DC&lt;/sub&gt; &amp;gt; 43,5 V&lt;/b&gt;&lt;br&gt;(Thấp áp / Quá áp khi hãm)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="332" y="306" width="290" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_v1" value="&lt;b&gt;Ngắt ngay 6 xung PWM TIM1, báo lỗi&lt;/b&gt;&lt;br&gt;Mã lỗi 2: Thấp áp (UNDER_VOLTAGE) / Mã lỗi 1: Quá áp (OVER_VOLTAGE)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=12.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="688" y="306" width="452" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_3" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.217;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="in_t" target="c_t0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_4" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c_t0" target="a_t0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_5" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.783;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="in_t" target="c_t1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_6" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="c_t1" target="a_t1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_7" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.217;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="in_v" target="c_v0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_8" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c_v0" target="a_v0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_9" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.4;exitX=1;exitY=0.783;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="in_v" target="c_v1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_10" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="c_v1" target="a_v1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

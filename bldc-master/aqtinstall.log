@@ -1,0 +1,183 @@
+2026-11-12 23:20:02,018 - aqt.main - INFO - installer 153268 aqtinstall(aqt) v3.3.0 on Python 3.14.4 [CPython MSC v.1944 64 bit (AMD64)]
+2026-11-12 23:20:02,824 - aqt.main - INFO - installer 181512 aqtinstall(aqt) v3.3.0 on Python 3.14.4 [CPython MSC v.1944 64 bit (AMD64)]
+2026-11-12 23:20:02,824 - aqt.helper - DEBUG - helper 181512 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/Updates.xml.sha256
+2026-11-12 23:20:06,793 - aqt.helper - DEBUG - helper 189056 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtbase-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:06,805 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtactiveqt-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:06,809 - aqt.helper - DEBUG - helper 73212 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qttranslations-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:06,811 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtsvg-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:08,399 - aqt.helper - INFO - helper 75432 Downloading qtsvg...
+2026-11-12 23:20:08,399 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtsvg-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:08,437 - aqt.helper - INFO - helper 189056 Downloading qtbase...
+2026-11-12 23:20:08,437 - aqt.installer - DEBUG - installer 189056 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtbase-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:08,460 - aqt.helper - INFO - helper 73212 Downloading qttranslations...
+2026-11-12 23:20:08,460 - aqt.installer - DEBUG - installer 73212 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qttranslations-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:08,570 - aqt.helper - INFO - helper 110732 Downloading qtactiveqt...
+2026-11-12 23:20:08,570 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtactiveqt-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:09,999 - aqt.helper - DEBUG - helper 189056 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtbase-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:09,999 - aqt.helper - INFO - helper 189056 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:10,012 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtsvg-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:10,012 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:10,173 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtactiveqt-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:10,174 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:10,210 - aqt.helper - DEBUG - helper 73212 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qttranslations-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:10,210 - aqt.helper - INFO - helper 73212 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:11,045 - aqt.installer - INFO - installer 75432 Finished installation of qtsvg-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.23688540
+2026-11-12 23:20:11,059 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtdeclarative-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:12,488 - aqt.helper - INFO - helper 75432 Downloading qtdeclarative...
+2026-11-12 23:20:12,488 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtdeclarative-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:13,761 - aqt.installer - INFO - installer 73212 Finished installation of qttranslations-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 6.95453250
+2026-11-12 23:20:13,776 - aqt.helper - DEBUG - helper 73212 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtgraphicaleffects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:13,888 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtdeclarative-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:13,888 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:15,259 - aqt.helper - INFO - helper 73212 Downloading qtgraphicaleffects...
+2026-11-12 23:20:15,260 - aqt.installer - DEBUG - installer 73212 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtgraphicaleffects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:16,744 - aqt.helper - DEBUG - helper 73212 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtgraphicaleffects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:16,744 - aqt.helper - INFO - helper 73212 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:17,465 - aqt.installer - INFO - installer 73212 Finished installation of qtgraphicaleffects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 3.69297400
+2026-11-12 23:20:17,484 - aqt.helper - DEBUG - helper 73212 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwinextras-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:19,051 - aqt.helper - INFO - helper 73212 Downloading qtwinextras...
+2026-11-12 23:20:19,051 - aqt.installer - DEBUG - installer 73212 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwinextras-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:20,481 - aqt.helper - DEBUG - helper 73212 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwinextras-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:20,481 - aqt.helper - INFO - helper 73212 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:21,225 - aqt.installer - INFO - installer 110732 Finished installation of qtactiveqt-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 14.42263950
+2026-11-12 23:20:21,240 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtmultimedia-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:21,522 - aqt.installer - INFO - installer 73212 Finished installation of qtwinextras-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.04043070
+2026-11-12 23:20:21,535 - aqt.helper - DEBUG - helper 73212 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtimageformats-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:22,661 - aqt.helper - INFO - helper 110732 Downloading qtmultimedia...
+2026-11-12 23:20:22,661 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtmultimedia-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:22,997 - aqt.helper - INFO - helper 73212 Downloading qtimageformats...
+2026-11-12 23:20:22,997 - aqt.installer - DEBUG - installer 73212 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtimageformats-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:24,068 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtmultimedia-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:24,069 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:24,464 - aqt.helper - DEBUG - helper 73212 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtimageformats-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:24,464 - aqt.helper - INFO - helper 73212 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:25,329 - aqt.installer - INFO - installer 73212 Finished installation of qtimageformats-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 3.79613810
+2026-11-12 23:20:25,347 - aqt.helper - DEBUG - helper 73212 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qttools-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:26,824 - aqt.helper - INFO - helper 73212 Downloading qttools...
+2026-11-12 23:20:26,824 - aqt.installer - DEBUG - installer 73212 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qttools-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:28,127 - aqt.installer - INFO - installer 110732 Finished installation of qtmultimedia-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 6.88995790
+2026-11-12 23:20:28,142 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtsensors-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:28,239 - aqt.helper - DEBUG - helper 73212 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qttools-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:28,239 - aqt.helper - INFO - helper 73212 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:29,577 - aqt.helper - INFO - helper 110732 Downloading qtsensors...
+2026-11-12 23:20:29,577 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtsensors-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:31,130 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtsensors-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:31,130 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:32,937 - aqt.installer - INFO - installer 110732 Finished installation of qtsensors-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.79805710
+2026-11-12 23:20:32,950 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwebsockets-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:34,409 - aqt.helper - INFO - helper 110732 Downloading qtwebsockets...
+2026-11-12 23:20:34,409 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwebsockets-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:35,915 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwebsockets-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:35,915 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:37,092 - aqt.installer - INFO - installer 110732 Finished installation of qtwebsockets-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.14561460
+2026-11-12 23:20:37,112 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwebchannel-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:38,505 - aqt.helper - INFO - helper 110732 Downloading qtwebchannel...
+2026-11-12 23:20:38,505 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwebchannel-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:39,970 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtwebchannel-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:39,970 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:40,930 - aqt.installer - INFO - installer 110732 Finished installation of qtwebchannel-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 3.82198250
+2026-11-12 23:20:40,946 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtlocation-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:42,502 - aqt.helper - INFO - helper 110732 Downloading qtlocation...
+2026-11-12 23:20:42,502 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtlocation-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:43,875 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtlocation-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:43,875 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:53,827 - aqt.installer - INFO - installer 75432 Finished installation of qtdeclarative-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 42.77089610
+2026-11-12 23:20:53,850 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtserialport-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:55,146 - aqt.installer - INFO - installer 110732 Finished installation of qtlocation-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 14.20280500
+2026-11-12 23:20:55,166 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtquickcontrols2-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:55,295 - aqt.helper - INFO - helper 75432 Downloading qtserialport...
+2026-11-12 23:20:55,295 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtserialport-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:56,668 - aqt.helper - INFO - helper 110732 Downloading qtquickcontrols2...
+2026-11-12 23:20:56,669 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtquickcontrols2-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:56,763 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtserialport-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:56,763 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:57,594 - aqt.installer - INFO - installer 75432 Finished installation of qtserialport-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 3.74634740
+2026-11-12 23:20:57,613 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtquickcontrols-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:20:58,160 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtquickcontrols2-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:20:58,160 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:20:59,134 - aqt.helper - INFO - helper 75432 Downloading qtquickcontrols...
+2026-11-12 23:20:59,134 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtquickcontrols-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:00,524 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtquickcontrols-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:00,524 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:02,401 - aqt.installer - INFO - installer 75432 Finished installation of qtquickcontrols-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.79077490
+2026-11-12 23:21:02,417 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtserialbus-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:03,801 - aqt.helper - INFO - helper 75432 Downloading qtserialbus...
+2026-11-12 23:21:03,801 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtserialbus-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:05,247 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtserialbus-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:05,247 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:06,062 - aqt.installer - INFO - installer 110732 Finished installation of qtquickcontrols2-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 10.89776720
+2026-11-12 23:21:06,076 - aqt.helper - DEBUG - helper 110732 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qt3d-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:06,879 - aqt.installer - INFO - installer 75432 Finished installation of qtserialbus-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.46440190
+2026-11-12 23:21:06,892 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtscxml-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:07,585 - aqt.helper - INFO - helper 110732 Downloading qt3d...
+2026-11-12 23:21:07,586 - aqt.installer - DEBUG - installer 110732 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qt3d-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:08,423 - aqt.helper - INFO - helper 75432 Downloading qtscxml...
+2026-11-12 23:21:08,423 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtscxml-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:08,953 - aqt.helper - DEBUG - helper 110732 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qt3d-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:08,953 - aqt.helper - INFO - helper 110732 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:09,808 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtscxml-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:09,808 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:12,081 - aqt.installer - INFO - installer 75432 Finished installation of qtscxml-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 5.19186540
+2026-11-12 23:21:12,101 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtgamepad-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:13,740 - aqt.helper - INFO - helper 75432 Downloading qtgamepad...
+2026-11-12 23:21:13,740 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtgamepad-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:14,073 - aqt.installer - INFO - installer 110732 Finished installation of qt3d-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 8.00067950
+2026-11-12 23:21:14,937 - aqt.helper - DEBUG - helper 140880 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtremoteobjects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:15,376 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtgamepad-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:15,376 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:16,164 - aqt.installer - INFO - installer 75432 Finished installation of qtgamepad-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.06571280
+2026-11-12 23:21:16,179 - aqt.helper - DEBUG - helper 75432 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtspeech-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:16,570 - aqt.helper - INFO - helper 140880 Downloading qtremoteobjects...
+2026-11-12 23:21:16,570 - aqt.installer - DEBUG - installer 140880 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtremoteobjects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:17,662 - aqt.helper - INFO - helper 75432 Downloading qtspeech...
+2026-11-12 23:21:17,662 - aqt.installer - DEBUG - installer 75432 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtspeech-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:18,029 - aqt.helper - DEBUG - helper 140880 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtremoteobjects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:18,029 - aqt.helper - INFO - helper 140880 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:19,088 - aqt.helper - DEBUG - helper 75432 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtspeech-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:21:19,088 - aqt.helper - INFO - helper 75432 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:19,414 - aqt.installer - INFO - installer 140880 Finished installation of qtremoteobjects-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.47945260
+2026-11-12 23:21:19,429 - aqt.helper - DEBUG - helper 140880 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602x86_64-8.1.0-release-posix-seh-rt_v6-rev0-runtime.7z.sha256
+2026-11-12 23:21:20,218 - aqt.installer - INFO - installer 75432 Finished installation of qtspeech-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 4.04124930
+2026-11-12 23:21:20,819 - aqt.helper - INFO - helper 140880 Downloading x86_64...
+2026-11-12 23:21:20,819 - aqt.installer - DEBUG - installer 140880 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602x86_64-8.1.0-release-posix-seh-rt_v6-rev0-runtime.7z
+2026-11-12 23:21:21,125 - aqt.helper - DEBUG - helper 195976 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602d3dcompiler_47-x64.7z.sha256
+2026-11-12 23:21:22,228 - aqt.helper - DEBUG - helper 140880 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602x86_64-8.1.0-release-posix-seh-rt_v6-rev0-runtime.7z
+2026-11-12 23:21:22,228 - aqt.helper - INFO - helper 140880 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:22,600 - aqt.helper - INFO - helper 195976 Downloading d3dcompiler_47...
+2026-11-12 23:21:22,601 - aqt.installer - DEBUG - installer 195976 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602d3dcompiler_47-x64.7z
+2026-11-12 23:21:23,137 - aqt.installer - INFO - installer 140880 Finished installation of x86_64-8.1.0-release-posix-seh-rt_v6-rev0-runtime.7z in 3.71134480
+2026-11-12 23:21:23,982 - aqt.helper - DEBUG - helper 195976 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602d3dcompiler_47-x64.7z
+2026-11-12 23:21:23,982 - aqt.helper - INFO - helper 195976 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:25,047 - aqt.installer - INFO - installer 195976 Finished installation of d3dcompiler_47-x64.7z in 3.92524880
+2026-11-12 23:21:25,073 - aqt.helper - DEBUG - helper 195976 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602opengl32sw-64-mesa_12_0_rc2.7z.sha256
+2026-11-12 23:21:26,738 - aqt.helper - INFO - helper 195976 Downloading opengl32sw...
+2026-11-12 23:21:26,738 - aqt.installer - DEBUG - installer 195976 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602opengl32sw-64-mesa_12_0_rc2.7z
+2026-11-12 23:21:28,121 - aqt.helper - DEBUG - helper 195976 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602opengl32sw-64-mesa_12_0_rc2.7z
+2026-11-12 23:21:28,121 - aqt.helper - INFO - helper 195976 Redirected: mirror.ossplanet.net
+2026-11-12 23:21:30,035 - aqt.installer - INFO - installer 195976 Finished installation of opengl32sw-64-mesa_12_0_rc2.7z in 4.96691000
+2026-11-12 23:21:58,414 - aqt.installer - INFO - installer 189056 Finished installation of qtbase-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 111.62306330
+2026-11-12 23:21:58,435 - aqt.helper - DEBUG - helper 189056 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtconnectivity-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:59,302 - aqt.installer - INFO - installer 73212 Finished installation of qttools-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 93.95790530
+2026-11-12 23:21:59,316 - aqt.helper - DEBUG - helper 73212 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtxmlpatterns-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z.sha256
+2026-11-12 23:21:59,870 - aqt.helper - INFO - helper 189056 Downloading qtconnectivity...
+2026-11-12 23:21:59,871 - aqt.installer - DEBUG - installer 189056 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtconnectivity-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:22:00,712 - aqt.helper - INFO - helper 73212 Downloading qtxmlpatterns...
+2026-11-12 23:22:00,713 - aqt.installer - DEBUG - installer 73212 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtxmlpatterns-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:22:01,243 - aqt.helper - DEBUG - helper 189056 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtconnectivity-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:22:01,243 - aqt.helper - INFO - helper 189056 Redirected: mirror.ossplanet.net
+2026-11-12 23:22:02,097 - aqt.helper - DEBUG - helper 73212 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/qt5_5152/qt.qt5.5152.win64_mingw81/5.15.2-0-202011130602qtxmlpatterns-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z
+2026-11-12 23:22:02,097 - aqt.helper - INFO - helper 73212 Redirected: mirror.ossplanet.net
+2026-11-12 23:22:03,811 - aqt.installer - INFO - installer 189056 Finished installation of qtconnectivity-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 5.37931580
+2026-11-12 23:22:05,110 - aqt.installer - INFO - installer 73212 Finished installation of qtxmlpatterns-Windows-Windows_10-Mingw-Windows-Windows_10-X86_64.7z in 5.79642090
+2026-11-12 23:22:06,013 - aqt.updater - INFO - updater 181512 Patching D:\Qt\5.15.2\mingw81_64\bin\qmake.exe
+2026-11-12 23:22:06,687 - aqt.main - ERROR - installer 181512 Updater caused an IO error: [Errno 13] Permission denied: 'D:\\Qt\\5.15.2\\mingw81_64\\bin\\qmake.exe'
+2026-11-12 23:22:07,388 - aqt.main - INFO - installer 216104 aqtinstall(aqt) v3.3.0 on Python 3.14.4 [CPython MSC v.1944 64 bit (AMD64)]
+2026-11-12 23:22:07,388 - aqt.helper - DEBUG - helper 216104 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw/Updates.xml.sha256
+2026-11-12 23:22:11,159 - aqt.helper - DEBUG - helper 185036 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw/qt.tools.win64_mingw810/8.1.0-1-202004170606x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z.sha256
+2026-11-12 23:22:12,739 - aqt.helper - INFO - helper 185036 Downloading qt.tools.win64_mingw810...
+2026-11-12 23:22:12,739 - aqt.installer - DEBUG - installer 185036 Download URL: https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw/qt.tools.win64_mingw810/8.1.0-1-202004170606x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z
+2026-11-12 23:22:14,200 - aqt.helper - DEBUG - helper 185036 Asked to redirect(302) to: https://mirror.ossplanet.net/qtproject/online/qtsdkrepository/windows_x86/desktop/tools_mingw/qt.tools.win64_mingw810/8.1.0-1-202004170606x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z
+2026-11-12 23:22:14,200 - aqt.helper - INFO - helper 185036 Redirected: mirror.ossplanet.net
+2026-11-12 23:29:36,526 - aqt.installer - INFO - installer 185036 Finished installation of x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z in 445.37070130
+2026-11-12 23:29:36,736 - aqt.main - INFO - installer 216104 Finished installation
+2026-11-12 23:29:36,737 - aqt.main - INFO - installer 216104 Time elapsed: 449.34893920 second

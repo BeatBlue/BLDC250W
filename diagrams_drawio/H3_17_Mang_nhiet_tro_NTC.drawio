@@ -1,0 +1,115 @@
+<mxfile host="Electron" type="device" version="24.7.17">
+  <diagram id="H3_17_Mang_nhiet_tro_NTC" name="H3_17_Mang_nhiet_tro_NTC">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="490" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z_a" value="(a) MÔ HÌNH MẠNG NHIỆT TRỞ NỐI TIẾP CỦA MOSFET CRST030N10N VÀ VỊ TRÍ NTC" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1149" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="z_b" value="(b) QUAN HỆ ĐIỆN TRỞ – ĐIỆN ÁP NGÕ RA ADC (PA3) VÀ NGƯỠNG BẢO VỆ NHIỆT (R80 = 10 kΩ, B = 3380 K)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#EEEEEE;strokeWidth=1.2;fontSize=15;fontStyle=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="10" y="316" width="1149" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="ploss" value="&lt;b&gt;Nguồn nhiệt P&lt;sub&gt;loss&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;Tổn hao trên MOSFET&lt;br&gt;(≈ 0,38 W/van ở 250 W)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="28" y="96" width="176" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rjc" value="&lt;b&gt;R&lt;sub&gt;θJC&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;0,30 °C/W&lt;br&gt;(Mối nối → Vỏ)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="296" y="102" width="152" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="rcs" value="&lt;b&gt;R&lt;sub&gt;θCS&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;Keo / đệm&lt;br&gt;(Vỏ → Tản nhiệt)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="542" y="102" width="156" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="rsa" value="&lt;b&gt;R&lt;sub&gt;θSA&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;Tản nhiệt nhôm&lt;br&gt;(Tản nhiệt → Không khí)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="794" y="102" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="eq" value="&lt;b&gt;T&lt;sub&gt;j&lt;/sub&gt; = T&lt;sub&gt;a&lt;/sub&gt; + P&lt;sub&gt;loss&lt;/sub&gt; · (R&lt;sub&gt;θJC&lt;/sub&gt; + R&lt;sub&gt;θCS&lt;/sub&gt; + R&lt;sub&gt;θSA&lt;/sub&gt;)&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13.5;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="156" y="224" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ntc_pos" value="&lt;b&gt;Cảm biến NTC 10 kΩ (R80 – B = 3380 K)&lt;/b&gt;&lt;br&gt;Đặt sát khối MOSFET trên PCB (T&lt;sub&gt;NTC&lt;/sub&gt; ≈ T&lt;sub&gt;s&lt;/sub&gt; &amp;lt; T&lt;sub&gt;j&lt;/sub&gt;)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="588" y="218" width="320" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t25" value="&lt;b&gt;Trạng thái bình thường (25 °C)&lt;/b&gt;&lt;br&gt;R&lt;sub&gt;NTC&lt;/sub&gt; = 10,0 kΩ → V&lt;sub&gt;TEMP&lt;/sub&gt; = 1,65 V&lt;br&gt;Mã ADC (PA3) ≈ 2048  |  I&lt;sub&gt;max&lt;/sub&gt; = 100%" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="34" y="364" width="324" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="t70" value="&lt;b&gt;Ngưỡng cảnh báo giảm dòng (70 °C)&lt;/b&gt;&lt;br&gt;R&lt;sub&gt;NTC&lt;/sub&gt; = 2,23 kΩ → V&lt;sub&gt;TEMP&lt;/sub&gt; = 2,70 V&lt;br&gt;Mã ADC ≈ 3350  |  Giảm dòng tuyến tính" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="422" y="364" width="324" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="t90" value="&lt;b&gt;Ngưỡng bảo vệ khẩn cấp (90 °C)&lt;/b&gt;&lt;br&gt;R&lt;sub&gt;NTC&lt;/sub&gt; = 1,27 kΩ → V&lt;sub&gt;TEMP&lt;/sub&gt; = 2,93 V&lt;br&gt;Mã ADC ≈ 3635  |  Ngắt PWM (Mã lỗi 5)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="810" y="364" width="324" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="t25" target="t70">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;strokeWidth=1.6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="t70" target="t90">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_3" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;strokeWidth=2.0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="204" y="136" as="sourcePoint" />
+            <mxPoint x="246" y="136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_4" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="252" y="136" as="sourcePoint" />
+            <mxPoint x="296" y="136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_5" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="448" y="136" as="sourcePoint" />
+            <mxPoint x="542" y="136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_6" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="698" y="136" as="sourcePoint" />
+            <mxPoint x="794" y="136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_7" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="974" y="136" as="sourcePoint" />
+            <mxPoint x="1038" y="136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_13" value="" style="html=1;rounded=0;edgeStyle=none;endArrow=block;endFill=1;endSize=6;startArrow=none;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746" y="218" as="sourcePoint" />
+            <mxPoint x="746" y="142" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dot_0" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="246.5" y="130.5" width="11.0" height="11.0" as="geometry" />
+        </mxCell>
+        <mxCell id="dot_1" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="490.5" y="130.5" width="11.0" height="11.0" as="geometry" />
+        </mxCell>
+        <mxCell id="dot_2" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="740.5" y="130.5" width="11.0" height="11.0" as="geometry" />
+        </mxCell>
+        <mxCell id="dot_3" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1032.5" y="130.5" width="11.0" height="11.0" as="geometry" />
+        </mxCell>
+        <mxCell id="l_8" value="&lt;b&gt;T&lt;sub&gt;j&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;(Mối nối)" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="60" width="104" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="l_9" value="&lt;b&gt;T&lt;sub&gt;c&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;(Vỏ TO-220)" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="444" y="60" width="104" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="l_10" value="&lt;b&gt;T&lt;sub&gt;s&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;(Tản nhiệt/PCB)" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="694" y="60" width="104" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="l_11" value="&lt;b&gt;T&lt;sub&gt;a&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;(Môi trường)" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="986" y="60" width="104" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="l_15" value="T tăng" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="362" y="386" width="56" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="l_17" value="T ≥ 90 °C" style="text;html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;spacing=0;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="748" y="386" width="60" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

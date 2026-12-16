@@ -1,0 +1,26 @@
+# Intermediate build outputs & caches (reproducible from source)
+monitor/build/Desktop_Qt_5_15_2_MinGW_64_bit_Debug/
+monitor/build/Desktop_Qt_5_15_2_MinGW_64_bit_Release/
+vesc_tool-master/build/
+bldc-master/build/60_mk3/
+bldc-master/build/Little_FOCer/
+bldc-master/build/ESC_cua_Do/obj/
+bldc-master/build/ESC_cua_Do/lst/
+bldc-master/build/ESC_cua_Do/.dep/
+bldc-master/build/ESC_cua_Do/ESC_cua_Do.dmp
+bldc-master/build/ESC_cua_Do/ESC_cua_Do.list
+bldc-master/build/ESC_cua_Do/ESC_cua_Do.map
+.qtc_clangd/
+bldc-master/.metadata/.lock
+
+# Keep standalone ESC_Monitor_release & ESC_cua_Do firmware binaries tracked
+!monitor/build/ESC_Monitor_release/
+!monitor/build/ESC_Monitor_release/**
+!bldc-master/build/ESC_cua_Do/ESC_cua_Do.bin
+!bldc-master/build/ESC_cua_Do/ESC_cua_Do.elf
+!bldc-master/build/ESC_cua_Do/ESC_cua_Do.hex
+
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+~$*.xlsx
