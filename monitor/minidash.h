@@ -49,6 +49,8 @@ class ArcGauge : public QWidget
 public:
     ArcGauge(const QString &title, const QString &unit, double max, int decimals,
              int role, QWidget *parent = nullptr);
+    void setTitle(const QString &t) { mTitle = t; update(); }
+    void setUnit(const QString &u) { mUnit = u; update(); }
     void setValue(double v);
     void setBaseMax(double max);
     void resetScale();
@@ -86,6 +88,8 @@ class ScopePlot : public QWidget
 {
 public:
     ScopePlot(const QString &title, const QString &unit, QWidget *parent = nullptr);
+    void setTitle(const QString &t) { mTitle = t; update(); }
+    void setUnit(const QString &u) { mUnit = u; update(); }
     void addSeries(const QString &name, int role);
     void addHLine(double value, int role, const QString &label);
     void clearHLines() { mHLines.clear(); update(); }
@@ -130,6 +134,8 @@ class BarMeter : public QWidget
 public:
     BarMeter(const QString &title, const QString &unit, double lo, double hi,
              int decimals = 1, QWidget *parent = nullptr);
+    void setTitle(const QString &t) { mTitle = t; update(); }
+    void setUnit(const QString &u) { mUnit = u; update(); }
     void setLimits(double lo, double hi) { mLo = lo; mHi = hi; update(); }
     void clearZones() { mZones.clear(); mMarks.clear(); update(); }
     void addZone(double from, double to, int role);
@@ -172,8 +178,8 @@ public:
     void setStages(const QStringList &names, const QVector<int> &roles);
     void setCurrent(int idx);
     void setFault(bool f);
-    QSize sizeHint() const override { return QSize(420, 34); }
-    QSize minimumSizeHint() const override { return QSize(380, 34); }
+    QSize sizeHint() const override { return QSize(480, 34); }
+    QSize minimumSizeHint() const override { return QSize(430, 34); }
 
 protected:
     void paintEvent(QPaintEvent *) override;
@@ -219,6 +225,7 @@ public:
 
 signals:
     void themeChanged();
+    void languageChanged();
 
 protected:
     void paintEvent(QPaintEvent *) override;
@@ -246,6 +253,12 @@ private:
     enum Link { LinkScanning, LinkWaiting, LinkConnected, LinkLost, LinkDemo };
     enum Stage { StIdle, StAlign, StOpenLoop, StClosed, StHall, StObserver, StRunning };
     enum DetStage { DetIdle, DetBackup, DetRunning, DetReading, DetRestoring, DetRL };
+    enum DetMsg {
+        DetMsgReady = 0, DetMsgLost, DetMsgNoConn, DetMsgBackupFail, DetMsgRunning,
+        DetMsgDone, DetMsgReading, DetMsgMeasRL, DetMsgRLFail, DetMsgRLOk,
+        DetMsgBackingUp, DetMsgDetectDone, DetMsgReadXmlFail, DetMsgRestoring,
+        DetMsgRestored, DetMsgEstop, DetMsgTimeout
+    };
 
     // Thông số lấy từ cấu hình motor trong ESC (mcconf)
     struct Cfg {
@@ -280,6 +293,7 @@ private:
     QWidget *buildMaintPage();
     QHBoxLayout *buildFooter();
     void applyTheme();
+    void applyLanguage();
 
     // Cấu hình và đại lượng suy ra
     void loadCfgFromEsc();
@@ -297,7 +311,11 @@ private:
     void startPortScan();
     void onPortScanDone(const QStringList &escPorts, const QStringList &otherPorts);
     void setLink(Link l);
+    void updateLinkUi();
     void applyValues(const MC_VALUES &v);
+    void refreshLiveSubText();
+    void refreshThermVoltUi();
+    void refreshFaultUi();
     void resetDisplay();
     void resetStats();
     void resetSession();
@@ -317,6 +335,8 @@ private:
     // Thiết lập motor
     void fillConfig();
     void setDetStatus(const QString &text, int role);
+    void setDetMsg(DetMsg msg, int role, int arg = 0);
+    void refreshRLUi();
     void setDetBusy(bool busy);
 
     // Vị trí rotor
@@ -334,6 +354,7 @@ private:
     int mScanTry;              // luân phiên khi có nhiều cổng mang mã USB của ESC
     QPointer<QThread> mScanThread;
     QString mScanNote;         // ghi chú khi có cổng COM nhưng không phải của ESC
+    QStringList mOtherPorts;
     double mDemoT;
     double mDemoErpm;
     double mDemoTheta; // góc điện giả lập cho DEMO (độ)
@@ -359,8 +380,18 @@ private:
 
     // Bảo vệ (thống kê ghi vào file tổng kết của log)
     int mLastFault;
+    QString mCurFaultRaw;
     int mThermLevel;
     int mVoltLevel;
+    bool mHasLive;
+    MC_VALUES mLastVal;
+    bool mHasLastFaultEvt;
+    QString mLastFaultEvtTime;
+    int mLastFaultEvtCode;
+    QString mLastFaultEvtRaw;
+    double mLastFaultEvtV;
+    double mLastFaultEvtI;
+    double mLastFaultEvtT;
     double mMaxTempFet;
     double mMinVin;
     double mMaxVin;
@@ -377,9 +408,18 @@ private:
     qint64 mLogRows;
     bool mRecAuto;
     bool mLogIsDemo;
+    int mLogInfoState;   // 0=folder, 1=recording, 2=saved, 3=openFail
+    QString mLogInfoName;
+    qint64 mLogInfoRows;
 
     // Thiết lập motor (detect)
     DetStage mDetStage;
+    DetMsg mDetMsg;
+    int mDetMsgRole;
+    int mDetMsgArg;
+    int mRLState;        // 0=none, 1=measuring, 2=failed, 3=ok
+    double mLastR;
+    double mLastL;
     QString mBackupPath;
     QTimer *mDetTimer;
 
@@ -390,6 +430,7 @@ private:
     QLabel *mInfo;
     QLabel *mFault;
     QLabel *mLogInfo;
+    QPushButton *mLangBtn;
     QPushButton *mThemeBtn;
     QPushButton *mEstopBtn;
     QPushButton *mRecBtn;

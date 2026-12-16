@@ -148,6 +148,19 @@ Theme makeLightTheme()
 }
 
 Theme gTheme = makeDarkTheme();
+bool gLangEn = false;
+
+QString trT(const char *vi, const char *en)
+{
+    return QString::fromUtf8(gLangEn ? en : vi);
+}
+
+void bindTipTr(QWidget *w, const char *vi, const char *en)
+{
+    w->setProperty("trTipVi", QString::fromUtf8(vi));
+    w->setProperty("trTipEn", QString::fromUtf8(en));
+    w->setToolTip(trT(vi, en));
+}
 
 const Theme &th()
 {
@@ -235,6 +248,14 @@ QLabel *mkLabel(const QString &text, const QFont &font, int role)
     return l;
 }
 
+QLabel *mkTrLabel(const char *vi, const char *en, const QFont &font, int role)
+{
+    QLabel *l = mkLabel(trT(vi, en), font, role);
+    l->setProperty("trVi", QString::fromUtf8(vi));
+    l->setProperty("trEn", QString::fromUtf8(en));
+    return l;
+}
+
 void setBadge(QLabel *l, const QString &text, int role)
 {
     const QColor c = rc(role);
@@ -301,6 +322,13 @@ QPushButton *mkButton(const QString &text, int kind, bool checkable = false)
     b->setProperty("btnKind", kind);
     b->setStyleSheet(btnCss(kind));
     return b;
+}
+
+void bindBtnTr(QPushButton *b, const char *vi, const char *en)
+{
+    b->setProperty("trVi", QString::fromUtf8(vi));
+    b->setProperty("trEn", QString::fromUtf8(en));
+    b->setText(trT(vi, en));
 }
 
 QString panelCss()
@@ -372,7 +400,7 @@ QString elideLeft(const QString &t, int n)
 
 QString folderText()
 {
-    return "Thư mục log: " + elideLeft(QDir::toNativeSeparators(logDir()), 34);
+    return trT("Thư mục log: ", "Log folder: ") + elideLeft(QDir::toNativeSeparators(logDir()), 34);
 }
 
 QString fmtDuration(qint64 sec)
@@ -383,10 +411,11 @@ QString fmtDuration(qint64 sec)
             .arg(sec % 60, 2, 10, QChar('0'));
 }
 
-// Số có dấu phẩy thập phân kiểu Việt Nam
+// Số có dấu phẩy thập phân kiểu Việt Nam (hoặc dấu chấm khi chọn tiếng Anh)
 QString vn(double x, int dec)
 {
-    return QString::number(x, 'f', dec).replace('.', ',');
+    const QString s = QString::number(x, 'f', dec);
+    return gLangEn ? s : QString(s).replace('.', ',');
 }
 
 // Làm tròn lên thành số "đẹp" (1, 2, 2.5, 5 x 10^n)
@@ -463,24 +492,56 @@ bool isVoltFault(int c) { return c == 1 || c == 2 || c == 7 || c == 8 || c == 9;
 QString faultVi(int c, const QString &fallback)
 {
     switch (c) {
-    case 0: return "Không có lỗi";
-    case 1: return "Quá áp bus DC";
-    case 2: return "Thấp áp bus DC";
-    case 3: return "Mạch lái DRV8323 báo lỗi";
-    case 4: return "Firmware báo dòng vượt mức cắt tuyệt đối";
-    case 5: return "Quá nhiệt MOSFET - đã ngắt PWM";
-    case 6: return "Quá nhiệt động cơ";
-    case 7: return "Quá áp nguồn mạch lái";
-    case 8: return "Thấp áp nguồn mạch lái";
-    case 9: return "Thấp áp nguồn MCU";
-    case 10: return "Khởi động lại do watchdog";
-    case 15: return "Offset cảm biến dòng pha 1 quá lớn";
-    case 16: return "Offset cảm biến dòng pha 2 quá lớn";
-    case 17: return "Offset cảm biến dòng pha 3 quá lớn";
-    case 18: return "Dòng 3 pha mất cân bằng";
-    case 19: return "PWM bị khóa qua chân BRK";
+    case 0: return trT("Không có lỗi", "No fault");
+    case 1: return trT("Quá áp bus DC", "DC bus over-voltage");
+    case 2: return trT("Thấp áp bus DC", "DC bus under-voltage");
+    case 3: return trT("Mạch lái DRV8323 báo lỗi", "Gate driver (DRV) fault");
+    case 4: return trT("Firmware báo dòng vượt mức cắt tuyệt đối", "Firmware abs current cutoff");
+    case 5: return trT("Quá nhiệt MOSFET - đã ngắt PWM", "MOSFET over-temp - PWM off");
+    case 6: return trT("Quá nhiệt động cơ", "Motor over-temperature");
+    case 7: return trT("Quá áp nguồn mạch lái", "Gate driver over-voltage");
+    case 8: return trT("Thấp áp nguồn mạch lái", "Gate driver under-voltage");
+    case 9: return trT("Thấp áp nguồn MCU", "MCU under-voltage");
+    case 10: return trT("Khởi động lại do watchdog", "Watchdog reset");
+    case 15: return trT("Offset cảm biến dòng pha 1 quá lớn", "Phase 1 current offset too high");
+    case 16: return trT("Offset cảm biến dòng pha 2 quá lớn", "Phase 2 current offset too high");
+    case 17: return trT("Offset cảm biến dòng pha 3 quá lớn", "Phase 3 current offset too high");
+    case 18: return trT("Dòng 3 pha mất cân bằng", "3-phase current imbalance");
+    case 19: return trT("PWM bị khóa qua chân BRK", "PWM locked via BRK pin");
     default: return fallback;
     }
+}
+
+QString thermStateStr(int lvl, int *roleOut = nullptr)
+{
+    int role = RDim;
+    QString txt;
+    switch (lvl) {
+    case 0: txt = trT("BÌNH THƯỜNG", "NORMAL"); role = RGreen; break;
+    case 1: txt = trT("MỨC 1 - ĐANG GIẢM DÒNG", "TIER 1 - DERATING CURRENT"); role = ROrange; break;
+    case 2: txt = trT("MỨC 2 - ĐÃ NGẮT PWM", "TIER 2 - PWM DISABLED"); role = RRed; break;
+    default: txt = trT("CẢM BIẾN NTC BẤT THƯỜNG (HỞ / CHẬP?)", "NTC SENSOR FAULT (OPEN / SHORT?)"); role = RRed; break;
+    }
+    if (roleOut) {
+        *roleOut = role;
+    }
+    return txt;
+}
+
+QString voltStateStr(int vl, int *roleOut = nullptr)
+{
+    int role = RGreen;
+    QString txt;
+    switch (vl) {
+    case 1: txt = trT("PIN YẾU - FIRMWARE GIẢM DÒNG", "LOW BATTERY - DERATING"); role = ROrange; break;
+    case 2: txt = trT("THẤP ÁP", "UNDER-VOLTAGE"); role = RRed; break;
+    case 3: txt = trT("QUÁ ÁP", "OVER-VOLTAGE"); role = RRed; break;
+    default: txt = trT("BÌNH THƯỜNG", "NORMAL"); role = RGreen; break;
+    }
+    if (roleOut) {
+        *roleOut = role;
+    }
+    return txt;
 }
 
 QString sensorModeVi(int m)
@@ -488,7 +549,7 @@ QString sensorModeVi(int m)
     switch (m) {
     case 0: return "Sensorless";
     case 1: return "Encoder";
-    case 2: return "Cảm biến Hall";
+    case 2: return trT("Cảm biến Hall", "Hall sensors");
     default: return "HFI";
     }
 }
@@ -1117,8 +1178,10 @@ StageBar::StageBar(QWidget *parent)
     : QWidget(parent), mCur(-1), mFault(false)
 {
     setFixedHeight(34);
-    setMinimumWidth(380);
-    setToolTip("Giai đoạn điều khiển, suy ra từ dòng, tốc độ và thời gian khởi động cài trong ESC");
+    setMinimumWidth(430);
+    bindTipTr(this,
+              "Giai đoạn điều khiển, suy ra từ dòng, tốc độ và thời gian khởi động cài trong ESC",
+              "Control stage inferred from current, speed, and startup timing stored in ESC");
 }
 
 void StageBar::setStages(const QStringList &names, const QVector<int> &roles)
@@ -1154,7 +1217,7 @@ void StageBar::paintEvent(QPaintEvent *)
 
     QStringList names = mNames;
     if (mFault) {
-        names << "LỖI";
+        names << trT("LỖI", "FAULT");
     }
 
     const double ph = 24;
@@ -1264,11 +1327,17 @@ DashPage::DashPage(VescInterface *vesc, QWidget *parent)
       mMaxRpmSeen(0.0),
       mStage(StIdle), mStageT0(0), mQuietSinceMs(-1), mSlowSinceMs(-1), mStageFault(false),
       mLastFault(0), mThermLevel(-1), mVoltLevel(-1),
+      mHasLive(false), mLastVal(), mHasLastFaultEvt(false),
+      mLastFaultEvtCode(0), mLastFaultEvtV(0.0), mLastFaultEvtI(0.0), mLastFaultEvtT(0.0),
       mMaxTempFet(0.0), mMinVin(0.0), mMaxVin(0.0), mFaultCount(0),
       mOtCount(0), mVoltCount(0), mLogRows(0), mRecAuto(true),
-      mLogIsDemo(false), mDetStage(DetIdle), mDetTimer(nullptr), mSpRated(nullptr)
+      mLogIsDemo(false), mLogInfoState(0), mLogInfoRows(0),
+      mDetStage(DetIdle), mDetMsg(DetMsgReady), mDetMsgRole(RDim), mDetMsgArg(0),
+      mRLState(0), mLastR(0.0), mLastL(0.0),
+      mDetTimer(nullptr), mLangBtn(nullptr), mSpRated(nullptr)
 {
     gTheme = settingValue("darkTheme", true).toBool() ? makeDarkTheme() : makeLightTheme();
+    gLangEn = settingValue("langEn", false).toBool();
     mClock.start();
 
     QVBoxLayout *root = new QVBoxLayout(this);
@@ -1294,10 +1363,12 @@ DashPage::DashPage(VescInterface *vesc, QWidget *parent)
     QVBoxLayout *titleBox = new QVBoxLayout;
     titleBox->setSpacing(1);
     titleBox->addWidget(mkLabel("ESC MONITOR", uiFont(16, true, 4), RText));
-    titleBox->addWidget(mkLabel("BLDC 250 W  •  FOC KHÔNG CẢM BIẾN", uiFont(8, true, 2), RDim));
+    titleBox->addWidget(mkTrLabel("BLDC 250 W  •  FOC KHÔNG CẢM BIẾN",
+                                  "BLDC 250 W  •  SENSORLESS FOC",
+                                  uiFont(8, true, 2), RDim));
     mInfo = mkLabel("", uiFont(8, true), RCyan);
     mInfo->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
-    mInfo->setMinimumWidth(430);
+    mInfo->setMinimumWidth(360);
     titleBox->addWidget(mInfo);
     head->addLayout(titleBox);
     head->setAlignment(titleBox, Qt::AlignVCenter);
@@ -1319,13 +1390,22 @@ DashPage::DashPage(VescInterface *vesc, QWidget *parent)
     mUsb = new UsbIndicator;
     head->addWidget(mUsb);
 
-    mThemeBtn = mkButton(th().dark ? "NỀN SÁNG" : "NỀN TỐI", BtnBase);
-    mThemeBtn->setToolTip("Đổi nền sáng / tối (nền sáng tiện chụp hình đưa vào báo cáo)");
+    mLangBtn = mkButton(gLangEn ? "VI" : "EN", BtnBase);
+    mLangBtn->setMinimumWidth(46);
+    head->addWidget(mLangBtn);
+
+    mThemeBtn = mkButton(th().dark ? trT("NỀN SÁNG", "LIGHT THEME") : trT("NỀN TỐI", "DARK THEME"), BtnBase);
+    bindTipTr(mThemeBtn,
+              "Đổi nền sáng / tối (nền sáng tiện chụp hình đưa vào báo cáo)",
+              "Switch light / dark theme (light theme is convenient for report screenshots)");
     head->addWidget(mThemeBtn);
 
-    mEstopBtn = mkButton("DỪNG MOTOR", BtnDanger);
+    mEstopBtn = mkButton(trT("DỪNG MOTOR", "STOP MOTOR"), BtnDanger);
+    bindBtnTr(mEstopBtn, "DỪNG MOTOR", "STOP MOTOR");
     mEstopBtn->setFont(uiFont(9, true, 2));
-    mEstopBtn->setToolTip("Gửi lệnh dừng: dòng motor về 0. Cách ngắt chắc chắn nhất vẫn là ngắt nguồn.");
+    bindTipTr(mEstopBtn,
+              "Gửi lệnh dừng: dòng motor về 0. Cách ngắt chắc chắn nhất vẫn là ngắt nguồn.",
+              "Send stop command: set motor current to 0. Disconnecting power remains the safest shutoff.");
     head->addWidget(mEstopBtn);
     root->addLayout(head);
 
@@ -1377,11 +1457,16 @@ DashPage::DashPage(VescInterface *vesc, QWidget *parent)
             mRecBtn->setChecked(false);
         }
     });
+    connect(mLangBtn, &QPushButton::clicked, this, [this]() {
+        gLangEn = !gLangEn;
+        setSettingValue("langEn", gLangEn);
+        applyLanguage();
+    });
     connect(mThemeBtn, &QPushButton::clicked, this, [this]() {
         const bool dark = !th().dark;
         gTheme = dark ? makeDarkTheme() : makeLightTheme();
         setSettingValue("darkTheme", dark);
-        mThemeBtn->setText(dark ? "NỀN SÁNG" : "NỀN TỐI");
+        mThemeBtn->setText(dark ? trT("NỀN SÁNG", "LIGHT THEME") : trT("NỀN TỐI", "DARK THEME"));
         applyTheme();
     });
 
@@ -1392,6 +1477,7 @@ DashPage::DashPage(VescInterface *vesc, QWidget *parent)
     resetSession();
     applyCfgToUi();
     setLink(LinkScanning);
+    applyLanguage();
 }
 
 DashPage::~DashPage()
@@ -1474,6 +1560,90 @@ void DashPage::applyTheme()
     emit themeChanged();
 }
 
+void DashPage::applyLanguage()
+{
+    const QList<QLabel *> labels = findChildren<QLabel *>();
+    for (QLabel *l : labels) {
+        const QVariant v = l->property(gLangEn ? "trEn" : "trVi");
+        if (v.isValid()) {
+            l->setText(v.toString());
+        }
+    }
+    const QList<QPushButton *> btns = findChildren<QPushButton *>();
+    for (QPushButton *b : btns) {
+        const QVariant v = b->property(gLangEn ? "trEn" : "trVi");
+        if (v.isValid()) {
+            b->setText(v.toString());
+        }
+    }
+    const QList<QWidget *> widgets = findChildren<QWidget *>();
+    for (QWidget *w : widgets) {
+        const QVariant v = w->property(gLangEn ? "trTipEn" : "trTipVi");
+        if (v.isValid()) {
+            w->setToolTip(v.toString());
+        }
+    }
+
+    mLangBtn->setText(gLangEn ? "VI" : "EN");
+    mLangBtn->setToolTip(trT("Chuyển giao diện sang tiếng Anh", "Switch interface to Vietnamese"));
+    mThemeBtn->setText(th().dark ? trT("NỀN SÁNG", "LIGHT THEME") : trT("NỀN TỐI", "DARK THEME"));
+    mTabBar->setTabText(0, trT("GIÁM SÁT", "MONITOR"));
+    mTabBar->setTabText(1, trT("BẢO TRÌ", "MAINTENANCE"));
+
+    mGRpm->setTitle(trT("TỐC ĐỘ ROTOR", "ROTOR SPEED"));
+    mGRpm->setUnit(trT("vòng/phút", "rpm"));
+    mGIph->setTitle(trT("DÒNG PHA", "PHASE CURRENT"));
+    mGP->setTitle(trT("CÔNG SUẤT VÀO", "INPUT POWER"));
+    mTFet->setTitle(trT("NHIỆT MOSFET", "MOSFET TEMP"));
+    mVBar->setTitle(trT("ĐIỆN ÁP PIN", "BATTERY VOLTAGE"));
+    mPlotRpm->setTitle(trT("TỐC ĐỘ ROTOR (ƯỚC LƯỢNG KHÔNG CẢM BIẾN)",
+                           "ROTOR SPEED (SENSORLESS ESTIMATE)"));
+    mPlotRpm->setUnit(trT("vòng/phút", "rpm"));
+    mPlotI->setTitle(trT("DÒNG PHA", "PHASE CURRENT"));
+
+    mRecBtn->setText(mRecBtn->isChecked() && mLogFile.isOpen()
+                     ? trT("■  DỪNG GHI", "■  STOP LOG")
+                     : trT("●  GHI LOG", "●  RECORD LOG"));
+    mBtnPos->setText(mPosOn ? trT("TẮT HIỂN THỊ", "HIDE ANGLE") : trT("BẬT HIỂN THỊ", "SHOW ANGLE"));
+    if (mSpRated) {
+        mSpRated->setSpecialValueText(trT("chưa đặt", "not set"));
+    }
+
+    if (!mOtherPorts.isEmpty()) {
+        mScanNote = trT("Chưa thấy cổng USB của ESC (bỏ qua %1)",
+                        "No ESC USB port found (skipped %1)").arg(mOtherPorts.join(", "));
+    } else {
+        mScanNote.clear();
+    }
+
+    updateLinkUi();
+    applyCfgToUi();
+    refreshLiveSubText();
+    refreshThermVoltUi();
+    refreshFaultUi();
+    refreshRLUi();
+    setDetMsg(mDetMsg, mDetMsgRole, mDetMsgArg);
+
+    if (mLogInfoState == 1 && mLogFile.isOpen()) {
+        updateLogInfo();
+    } else if (mLogInfoState == 2) {
+        mLogInfo->setText(trT("Đã lưu: %1\n%2 mẫu", "Saved: %1\n%2 samples")
+                          .arg(mLogInfoName).arg(mLogInfoRows));
+    } else if (mLogInfoState == 3) {
+        mLogInfo->setText(trT("Không tạo được file log: ", "Cannot create log file: ") + mLogInfoName);
+    } else {
+        mLogInfo->setText(folderText());
+    }
+
+    mStageBar->update();
+    if (mDial) {
+        mDial->update();
+    }
+    updateGeometry();
+    update();
+    emit languageChanged();
+}
+
 // ---------------------------------------------------------------------------
 // Trang 1: GIÁM SÁT - mọi số liệu khi chạy nằm trên một màn hình
 // ---------------------------------------------------------------------------
@@ -1505,7 +1675,7 @@ QWidget *DashPage::buildMonitorPage()
     pg->setVerticalSpacing(3);
     pg->setColumnStretch(0, 1);
     pg->setColumnStretch(1, 1);
-    pg->addWidget(mkLabel("BẢO VỆ", uiFont(8, true, 1.5), RDim), 0, 0, 1, 2);
+    pg->addWidget(mkTrLabel("BẢO VỆ", "PROTECTION", uiFont(8, true, 1.5), RDim), 0, 0, 1, 2);
     auto prot = [&](int col, BarMeter *bar, QLabel **state, QLabel **info) {
         pg->addWidget(bar, 1, col);
         *state = mkLabel("--", uiFont(9, true, 1), RDim);
@@ -1521,8 +1691,8 @@ QWidget *DashPage::buildMonitorPage()
     prot(0, mTFet, &mThermState, &mThermInfo);
     prot(1, mVBar, &mVoltState, &mVoltInfo);
     pg->setRowMinimumHeight(4, 6);
-    pg->addWidget(mkLabel("LỖI GẦN NHẤT", uiFont(8, true, 1.2), RDim), 5, 0, 1, 2);
-    mLastFaultL = mkLabel("Chưa có lỗi", uiFont(8, true), RDim);
+    pg->addWidget(mkTrLabel("LỖI GẦN NHẤT", "LAST FAULT", uiFont(8, true, 1.2), RDim), 5, 0, 1, 2);
+    mLastFaultL = mkLabel(trT("Chưa có lỗi", "No faults"), uiFont(8, true), RDim);
     mLastFaultL->setWordWrap(true);
     pg->addWidget(mLastFaultL, 6, 0, 1, 2);
     pg->setRowStretch(7, 1);
@@ -1563,7 +1733,7 @@ QHBoxLayout *DashPage::buildFooter()
     mLogInfo->setMinimumHeight(30);
     foot->addWidget(mLogInfo, 1);
 
-    mRecBtn = mkButton("●  GHI LOG", BtnRec, true);
+    mRecBtn = mkButton(trT("●  GHI LOG", "●  RECORD LOG"), BtnRec, true);
     foot->addWidget(mRecBtn, 0);
     return foot;
 }
@@ -1583,46 +1753,47 @@ QWidget *DashPage::buildMaintPage()
     QVBoxLayout *cv = new QVBoxLayout(pc);
     cv->setContentsMargins(16, 10, 16, 10);
     cv->setSpacing(4);
-    cv->addWidget(mkLabel("THÔNG SỐ ĐANG LƯU TRONG ESC", uiFont(8, true, 1.5), RDim));
-    mCfgSrc = mkLabel("Chưa đọc cấu hình", uiFont(8), RDim);
+    cv->addWidget(mkTrLabel("THÔNG SỐ ĐANG LƯU TRONG ESC", "STORED ESC PARAMETERS", uiFont(8, true, 1.5), RDim));
+    mCfgSrc = mkLabel(trT("Chưa đọc cấu hình", "Config not read"), uiFont(8), RDim);
     cv->addWidget(mCfgSrc);
 
     QGridLayout *g = new QGridLayout;
     g->setVerticalSpacing(2);
     g->setColumnStretch(0, 1);
     int r = 0;
-    auto sec = [&](const QString &t) {
-        g->addWidget(mkLabel(t, uiFont(7, true, 1.5), RCyan), r, 0, 1, 2);
+    auto sec = [&](const char *vi, const char *en) {
+        g->addWidget(mkTrLabel(vi, en, uiFont(7, true, 1.5), RCyan), r, 0, 1, 2);
         ++r;
     };
-    auto row = [&](const QString &t, QLabel **out) {
-        g->addWidget(mkLabel(t, uiFont(8, true), RDim), r, 0);
+    auto row = [&](const char *vi, const char *en, QLabel **out) {
+        g->addWidget(mkTrLabel(vi, en, uiFont(8, true), RDim), r, 0);
         *out = mkLabel("--", monoFont(8), RText);
         (*out)->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         g->addWidget(*out, r, 1);
         ++r;
     };
-    sec("ĐỘNG CƠ");
-    row("Số cực (cặp cực)", &mCfgPoles);
-    row("Điện trở pha R", &mCfgR);
-    row("Điện cảm L", &mCfgL);
-    row("Từ thông λ (ψm)", &mCfgLambda);
-    row("Chế độ cảm biến", &mCfgSensor);
-    sec("KHỞI ĐỘNG KHÔNG CẢM BIẾN");
-    row("Định vị rotor", &mCfgLock);
-    row("Kéo vòng hở (ramp)", &mCfgRamp);
-    row("Giữ vòng hở", &mCfgOl);
-    row("Tốc độ vòng hở", &mCfgOlRpm);
-    sec("GIỚI HẠN & BẢO VỆ");
-    row("Dòng motor tối đa", &mCfgImax);
-    row("Dòng pin max / min", &mCfgIin);
-    row("Nhiệt FET giảm / ngắt", &mCfgTemp);
-    row("Điện áp min / max", &mCfgVolt);
-    row("Pin yếu giảm / cắt", &mCfgCut);
+    sec("ĐỘNG CƠ", "MOTOR");
+    row("Số cực (cặp cực)", "Poles (pole pairs)", &mCfgPoles);
+    row("Điện trở pha R", "Phase resistance R", &mCfgR);
+    row("Điện cảm L", "Inductance L", &mCfgL);
+    row("Từ thông λ (ψm)", "Flux linkage λ (ψm)", &mCfgLambda);
+    row("Chế độ cảm biến", "Sensor mode", &mCfgSensor);
+    sec("KHỞI ĐỘNG KHÔNG CẢM BIẾN", "SENSORLESS STARTUP");
+    row("Định vị rotor", "Rotor align", &mCfgLock);
+    row("Kéo vòng hở (ramp)", "Open-loop ramp", &mCfgRamp);
+    row("Giữ vòng hở", "Open-loop hold", &mCfgOl);
+    row("Tốc độ vòng hở", "Open-loop speed", &mCfgOlRpm);
+    sec("GIỚI HẠN & BẢO VỆ", "LIMITS & PROTECTION");
+    row("Dòng motor tối đa", "Max motor current", &mCfgImax);
+    row("Dòng pin max / min", "Battery current max / min", &mCfgIin);
+    row("Nhiệt FET giảm / ngắt", "FET temp start / end", &mCfgTemp);
+    row("Điện áp min / max", "Voltage min / max", &mCfgVolt);
+    row("Pin yếu giảm / cắt", "Battery cut start / end", &mCfgCut);
     g->setRowStretch(r, 1);
     cv->addLayout(g, 1);
 
-    mBtnRead = mkButton("ĐỌC LẠI CẤU HÌNH TỪ ESC", BtnBase);
+    mBtnRead = mkButton("", BtnBase);
+    bindBtnTr(mBtnRead, "ĐỌC LẠI CẤU HÌNH TỪ ESC", "READ CONFIG FROM ESC");
     cv->addWidget(mBtnRead);
     h->addWidget(pc, 4);
 
@@ -1631,83 +1802,103 @@ QWidget *DashPage::buildMaintPage()
     QVBoxLayout *dv = new QVBoxLayout(pd);
     dv->setContentsMargins(16, 10, 16, 10);
     dv->setSpacing(5);
-    dv->addWidget(mkLabel("NHẬN DẠNG THAM SỐ MOTOR", uiFont(8, true, 1.5), RDim));
+    dv->addWidget(mkTrLabel("NHẬN DẠNG THAM SỐ MOTOR", "MOTOR PARAMETER DETECTION", uiFont(8, true, 1.5), RDim));
 
-    QLabel *warn = mkLabel("AN TOÀN: nhấc bánh xe khỏi mặt đất hoặc tháo xích, motor không tải "
-                           "và được cố định chắc. Motor sẽ quay và phát tiếng ồn khi đo. "
-                           "Cách ngắt chắc chắn nhất là ngắt nguồn.",
-                           uiFont(8, true), ROrange);
+    QLabel *warn = mkTrLabel("AN TOÀN: nhấc bánh xe khỏi mặt đất hoặc tháo xích, motor không tải "
+                             "và được cố định chắc. Motor sẽ quay và phát tiếng ồn khi đo. "
+                             "Cách ngắt chắc chắn nhất là ngắt nguồn.",
+                             "SAFETY: lift the wheel off the ground or remove the chain, keep the motor "
+                             "unloaded and firmly mounted. The motor will spin and emit noise during detection. "
+                             "Disconnecting power is the safest shutoff.",
+                             uiFont(8, true), ROrange);
     warn->setWordWrap(true);
     dv->addWidget(warn);
 
-    mBtnRL = mkButton("1.  ĐO R && L  (chỉ đo, không ghi ESC)", BtnBase);
+    mBtnRL = mkButton("", BtnBase);
+    bindBtnTr(mBtnRL, "1.  ĐO R && L  (chỉ đo, không ghi ESC)", "1.  MEASURE R && L  (measure only, no write)");
     dv->addWidget(mBtnRL);
-    mRLres = mkLabel("Chưa đo", monoFont(9, false), RText);
+    mRLres = mkLabel(trT("Chưa đo", "Not measured"), monoFont(9, false), RText);
     mRLres->setWordWrap(true);
     dv->addWidget(mRLres);
 
     auto spin = [&](double lo, double hi, double val, int dec, const QString &suffix,
-                    const QString &tip) {
+                    const char *tipVi, const char *tipEn) {
         QDoubleSpinBox *s = new QDoubleSpinBox;
         s->setRange(lo, hi);
         s->setDecimals(dec);
         s->setValue(val);
         s->setSuffix(suffix);
-        s->setToolTip(tip);
+        bindTipTr(s, tipVi, tipEn);
         s->setFont(uiFont(9));
         s->setStyleSheet(fieldCss());
         return s;
     };
     mSpLoss = spin(1, 1000, 30, 0, " W",
-                   "Tổn hao công suất tối đa cho phép khi đo. Bắt đầu nhỏ, tăng dần nếu detect báo lỗi.");
-    mSpIinMin = spin(-200, 0, -5, 1, " A", "Dòng pin tối thiểu (âm = cho phép hãm tái sinh).");
-    mSpIinMax = spin(0, 200, 10, 1, " A", "Dòng pin tối đa.");
-    mSpOpenRpm = spin(50, 5000, 400, 0, "", "ERPM khi chạy vòng hở lúc khởi động.");
-    mSpSlErpm = spin(200, 20000, 2000, 0, "", "ERPM từ đó chuyển sang điều khiển không cảm biến.");
+                   "Tổn hao công suất tối đa cho phép khi đo. Bắt đầu nhỏ, tăng dần nếu detect báo lỗi.",
+                   "Maximum allowed power loss during detection. Start low and increase if detection fails.");
+    mSpIinMin = spin(-200, 0, -5, 1, " A",
+                     "Dòng pin tối thiểu (âm = cho phép hãm tái sinh).",
+                     "Minimum battery current (negative = allow regenerative braking).");
+    mSpIinMax = spin(0, 200, 10, 1, " A",
+                     "Dòng pin tối đa.",
+                     "Maximum battery current.");
+    mSpOpenRpm = spin(50, 5000, 400, 0, "",
+                      "ERPM khi chạy vòng hở lúc khởi động.",
+                      "Open-loop ERPM during startup.");
+    mSpSlErpm = spin(200, 20000, 2000, 0, "",
+                     "ERPM từ đó chuyển sang điều khiển không cảm biến.",
+                     "ERPM threshold to transition to sensorless control.");
 
     QGridLayout *pg = new QGridLayout;
     pg->setHorizontalSpacing(8);
     pg->setVerticalSpacing(4);
     pg->setColumnStretch(1, 1);
     pg->setColumnStretch(3, 1);
-    pg->addWidget(mkLabel("Tổn hao tối đa", uiFont(8), RDim), 0, 0);
+    pg->addWidget(mkTrLabel("Tổn hao tối đa", "Max power loss", uiFont(8), RDim), 0, 0);
     pg->addWidget(mSpLoss, 0, 1);
-    pg->addWidget(mkLabel("I pin min", uiFont(8), RDim), 1, 0);
+    pg->addWidget(mkTrLabel("I pin min", "I batt min", uiFont(8), RDim), 1, 0);
     pg->addWidget(mSpIinMin, 1, 1);
-    pg->addWidget(mkLabel("I pin max", uiFont(8), RDim), 1, 2);
+    pg->addWidget(mkTrLabel("I pin max", "I batt max", uiFont(8), RDim), 1, 2);
     pg->addWidget(mSpIinMax, 1, 3);
-    pg->addWidget(mkLabel("ERPM hở", uiFont(8), RDim), 2, 0);
+    pg->addWidget(mkTrLabel("ERPM hở", "Open ERPM", uiFont(8), RDim), 2, 0);
     pg->addWidget(mSpOpenRpm, 2, 1);
-    pg->addWidget(mkLabel("ERPM SL", uiFont(8), RDim), 2, 2);
+    pg->addWidget(mkTrLabel("ERPM SL", "SL ERPM", uiFont(8), RDim), 2, 2);
     pg->addWidget(mSpSlErpm, 2, 3);
     dv->addLayout(pg);
 
-    mBtnAll = mkButton("2.  DETECT FOC && GHI VÀO ESC", BtnAccent);
+    mBtnAll = mkButton("", BtnAccent);
+    bindBtnTr(mBtnAll, "2.  DETECT FOC && GHI VÀO ESC", "2.  DETECT FOC && WRITE TO ESC");
     dv->addWidget(mBtnAll);
-    mBtnRestore = mkButton("KHÔI PHỤC CẤU HÌNH CŨ", BtnBase);
+    mBtnRestore = mkButton("", BtnBase);
+    bindBtnTr(mBtnRestore, "KHÔI PHỤC CẤU HÌNH CŨ", "RESTORE PREVIOUS CONFIG");
     dv->addWidget(mBtnRestore);
 
     mDetStatus = new QLabel;
     mDetStatus->setWordWrap(true);
     mDetStatus->setFont(uiFont(9, true, 1));
-    setBadge(mDetStatus, "SẴN SÀNG", RDim);
+    setDetMsg(DetMsgReady, RDim);
     dv->addWidget(mDetStatus);
 
     // Vị trí rotor: góc điện ước lượng θ̂ của bộ quan sát
     dv->addSpacing(8);
-    dv->addWidget(mkLabel("VỊ TRÍ ROTOR  (GÓC ĐIỆN ƯỚC LƯỢNG)", uiFont(8, true, 1.5), RDim));
+    dv->addWidget(mkTrLabel("VỊ TRÍ ROTOR  (GÓC ĐIỆN ƯỚC LƯỢNG)",
+                            "ROTOR POSITION  (EST. ELECTRICAL ANGLE)",
+                            uiFont(8, true, 1.5), RDim));
     QHBoxLayout *ph = new QHBoxLayout;
     ph->setSpacing(12);
     mDial = new RotorDial;
     ph->addWidget(mDial, 0);
     QVBoxLayout *pv = new QVBoxLayout;
     pv->setSpacing(6);
-    mBtnPos = mkButton("BẬT HIỂN THỊ", BtnToggle, true);
+    mBtnPos = mkButton(trT("BẬT HIỂN THỊ", "SHOW ANGLE"), BtnToggle, true);
     pv->addWidget(mBtnPos);
-    QLabel *posHint = mkLabel("ESC gửi góc 100 lần/giây. Kim theo kịp khi quay chậm (quay tay bánh xe); "
-                              "khi đứng yên góc không phản ánh vị trí thật; khi quay nhanh kim nhảy cóc "
-                              "vì lấy mẫu không kịp.",
-                              uiFont(8), RDim);
+    QLabel *posHint = mkTrLabel("ESC gửi góc 100 lần/giây. Kim theo kịp khi quay chậm (quay tay bánh xe); "
+                                "khi đứng yên góc không phản ánh vị trí thật; khi quay nhanh kim nhảy cóc "
+                                "vì lấy mẫu không kịp.",
+                                "ESC streams angle at 100 Hz. The pointer tracks smoothly at low speed (turning the "
+                                "wheel by hand); at standstill the angle is not true position; at high speed it skips "
+                                "due to sampling rate.",
+                                uiFont(8), RDim);
     posHint->setWordWrap(true);
     pv->addWidget(posHint);
     pv->addStretch(1);
@@ -1722,21 +1913,23 @@ QWidget *DashPage::buildMaintPage()
     QVBoxLayout *sv = new QVBoxLayout(ps);
     sv->setContentsMargins(16, 10, 16, 10);
     sv->setSpacing(5);
-    sv->addWidget(mkLabel("CÀI ĐẶT", uiFont(8, true, 1.5), RDim));
+    sv->addWidget(mkTrLabel("CÀI ĐẶT", "SETTINGS", uiFont(8, true, 1.5), RDim));
 
-    sv->addWidget(mkLabel("Tốc độ định mức (vòng/phút)", uiFont(8, true), RText));
+    sv->addWidget(mkTrLabel("Tốc độ định mức (vòng/phút)", "Rated speed (rpm)", uiFont(8, true), RText));
     mSpRated = new QDoubleSpinBox;
     mSpRated->setRange(0, 20000);
     mSpRated->setDecimals(0);
     mSpRated->setSingleStep(10);
-    mSpRated->setSpecialValueText("chưa đặt");
+    mSpRated->setSpecialValueText(trT("chưa đặt", "not set"));
     mSpRated->setValue(settingValue("ratedRpm", 0.0).toDouble());
     mSpRated->setFont(uiFont(9));
     mSpRated->setStyleSheet(fieldCss());
     sv->addWidget(mSpRated);
-    QLabel *ratedHint = mkLabel("Dùng để hiện % tốc độ định mức và vạch định mức trên đồng hồ, "
-                                "đồ thị. Để trống nếu chưa biết: app chỉ hiện vòng/phút.",
-                                uiFont(8), RDim);
+    QLabel *ratedHint = mkTrLabel("Dùng để hiện % tốc độ định mức và vạch định mức trên đồng hồ, "
+                                  "đồ thị. Để trống nếu chưa biết: app chỉ hiện vòng/phút.",
+                                  "Used to show % of rated speed and reference marks on gauges and plots. "
+                                  "Leave unset if unknown: only rpm will be shown.",
+                                  uiFont(8), RDim);
     ratedHint->setWordWrap(true);
     sv->addWidget(ratedHint);
 
@@ -1746,28 +1939,35 @@ QWidget *DashPage::buildMaintPage()
     sv->addWidget(mSetInfo);
 
     sv->addSpacing(8);
-    sv->addWidget(mkLabel("FILE LOG", uiFont(8, true, 1.5), RDim));
-    QLabel *logHint = mkLabel("App tự ghi log CSV khi có kết nối ESC (nút GHI LOG ở cuối màn hình). "
-                              "Mỗi lần dừng ghi có thêm một file tổng kết.",
-                              uiFont(8), RDim);
+    sv->addWidget(mkTrLabel("FILE LOG", "LOG FILES", uiFont(8, true, 1.5), RDim));
+    QLabel *logHint = mkTrLabel("App tự ghi log CSV khi có kết nối ESC (nút GHI LOG ở cuối màn hình). "
+                                "Mỗi lần dừng ghi có thêm một file tổng kết.",
+                                "Automatically logs CSV data when connected to ESC (RECORD LOG button at the bottom). "
+                                "Stopping creates an additional summary file.",
+                                uiFont(8), RDim);
     logHint->setWordWrap(true);
     sv->addWidget(logHint);
     QHBoxLayout *lr = new QHBoxLayout;
     lr->setSpacing(8);
-    mOpenBtn = mkButton("MỞ THƯ MỤC LOG", BtnBase);
-    mFolderBtn = mkButton("ĐỔI NƠI LƯU", BtnBase);
+    mOpenBtn = mkButton("", BtnBase);
+    bindBtnTr(mOpenBtn, "MỞ THƯ MỤC LOG", "OPEN LOG FOLDER");
+    mFolderBtn = mkButton("", BtnBase);
+    bindBtnTr(mFolderBtn, "ĐỔI NƠI LƯU", "CHANGE FOLDER");
     lr->addWidget(mOpenBtn, 1);
     lr->addWidget(mFolderBtn, 1);
     sv->addLayout(lr);
 
     sv->addSpacing(8);
-    sv->addWidget(mkLabel("CHẾ ĐỘ DEMO", uiFont(8, true, 1.5), RDim));
-    QLabel *demoHint = mkLabel("Chạy số liệu giả lập để trình bày khi chưa cắm ESC. "
-                               "Tự tắt khi có dữ liệu thật.",
-                               uiFont(8), RDim);
+    sv->addWidget(mkTrLabel("CHẾ ĐỘ DEMO", "DEMO MODE", uiFont(8, true, 1.5), RDim));
+    QLabel *demoHint = mkTrLabel("Chạy số liệu giả lập để trình bày khi chưa cắm ESC. "
+                                 "Tự tắt khi có dữ liệu thật.",
+                                 "Generates sample telemetry for demonstration without an ESC connected. "
+                                 "Turns off automatically when live data arrives.",
+                                 uiFont(8), RDim);
     demoHint->setWordWrap(true);
     sv->addWidget(demoHint);
-    mDemoBtn = mkButton("CHẠY DEMO", BtnToggle, true);
+    mDemoBtn = mkButton("", BtnToggle, true);
+    bindBtnTr(mDemoBtn, "CHẠY DEMO", "RUN DEMO");
     sv->addWidget(mDemoBtn);
     sv->addStretch(1);
     h->addWidget(ps, 3);
@@ -1944,7 +2144,7 @@ void DashPage::applyCfgToUi()
     mGP->setMarks(pm);
     mPlotRpm->clearHLines();
     if (rated > 0.0) {
-        mPlotRpm->addHLine(rated, RYellow, "ĐỊNH MỨC");
+        mPlotRpm->addHLine(rated, RYellow, trT("ĐỊNH MỨC", "RATED"));
     }
 
     // ----- Bảo vệ: vùng màu theo ngưỡng trong ESC -----
@@ -1967,11 +2167,13 @@ void DashPage::applyCfgToUi()
     mVBar->addMark(c.vMin, vn(c.vMin, 0) + " V");
     mVBar->addMark(c.cutStart, vn(c.cutStart, 0) + " V");
     mVBar->addMark(c.vMax, vn(c.vMax, 0) + " V");
-    mVoltInfo->setText(QString("Thấp áp < %1 V  •  pin yếu %2–%3 V  •  quá áp > %4 V")
+    mVoltInfo->setText(trT("Thấp áp < %1 V  •  pin yếu %2–%3 V  •  quá áp > %4 V",
+                           "Under-volt < %1 V  •  low batt %2–%3 V  •  over-volt > %4 V")
                        .arg(vn(c.vMin, 1), vn(c.cutStart, 1), vn(c.cutEnd, 1), vn(c.vMax, 1)));
 
     // ----- Trang BẢO TRÌ + đầu trang -----
-    mSetInfo->setText(QString("Đang dùng: hệ pin %1 V  •  dòng định mức %2 A.")
+    mSetInfo->setText(trT("Đang dùng: hệ pin %1 V  •  dòng định mức %2 A.",
+                          "Active: %1 V battery  •  rated current %2 A.")
                       .arg(vNom).arg(vn(ratedCurrent(), 0)));
     fillConfig();
     setStageUi();
@@ -1985,19 +2187,19 @@ void DashPage::updateHeaderInfo()
     if (mLink == LinkDemo) {
         parts << "DEMO";
     }
-    parts << QString("Pin %1 V").arg(battNominal());
+    parts << trT("Pin %1 V", "Battery %1 V").arg(battNominal());
     if (!c.readAt.isEmpty()) {
-        parts << QString("%1 cặp cực").arg(vn(polePairs(), 0));
+        parts << trT("%1 cặp cực", "%1 pole pairs").arg(vn(polePairs(), 0));
         parts << (c.lambda > 0.0 ? QString("λ %1 mWb").arg(vn(c.lambda * 1e3, 1))
-                                 : QString("chưa có λ"));
+                                 : trT("chưa có λ", "no λ"));
         parts << QString("Imax %1 A").arg(vn(c.iMax, 0));
         parts << sensorModeVi(c.sensorMode);
         if (mLink != LinkDemo && !mCfgEsc.valid) {
-            parts << "cấu hình cũ";
+            parts << trT("cấu hình cũ", "cached config");
         }
     } else {
-        parts << (mLink == LinkConnected ? QString("đang đọc cấu hình ESC...")
-                                         : QString("chưa đọc cấu hình ESC"));
+        parts << (mLink == LinkConnected ? trT("đang đọc cấu hình ESC...", "reading ESC config...")
+                                         : trT("chưa đọc cấu hình ESC", "ESC config not read"));
     }
     mInfo->setText(parts.join(" · "));
 }
@@ -2005,47 +2207,44 @@ void DashPage::updateHeaderInfo()
 // ===========================================================================
 // DashPage: trạng thái kết nối
 // ===========================================================================
-void DashPage::setLink(Link l)
+void DashPage::updateLinkUi()
 {
-    if (l == mLink) {
-        return;
-    }
-
-    const Link prev = mLink;
-    mLink = l;
-
     QString st, sub;
     int role = ROrange;
     UsbIndicator::State us = UsbIndicator::Scanning;
 
-    switch (l) {
+    switch (mLink) {
     case LinkScanning:
-        st = "ĐANG TÌM ESC...";
-        sub = mScanNote.isEmpty() ? QString("Cắm cáp USB vào ESC (tự động dò cổng)") : mScanNote;
+        st = trT("ĐANG TÌM ESC...", "SCANNING FOR ESC...");
+        sub = mScanNote.isEmpty()
+                ? trT("Cắm cáp USB vào ESC (tự động dò cổng)", "Plug USB cable into ESC (auto-scan)")
+                : mScanNote;
         role = ROrange;
         us = UsbIndicator::Scanning;
         break;
     case LinkWaiting:
-        st = "ĐANG ĐỢI DỮ LIỆU";
-        sub = "Đã mở cổng, chờ ESC phản hồi";
+        st = trT("ĐANG ĐỢI DỮ LIỆU", "WAITING FOR DATA");
+        sub = trT("Đã mở cổng, chờ ESC phản hồi", "Port opened, waiting for ESC response");
         role = ROrange;
         us = UsbIndicator::Scanning;
         break;
     case LinkConnected:
-        st = "ĐÃ KẾT NỐI";
-        sub = "Dữ liệu realtime";
+        st = trT("ĐÃ KẾT NỐI", "CONNECTED");
+        sub = mRateHz > 0.1
+                ? trT("Dữ liệu realtime  •  %1 Hz", "Live telemetry  •  %1 Hz").arg(mRateHz, 0, 'f', 0)
+                : trT("Dữ liệu realtime", "Live telemetry");
         role = RGreen;
         us = UsbIndicator::Connected;
         break;
     case LinkLost:
-        st = "MẤT KẾT NỐI";
-        sub = "Đang thử kết nối lại...";
+        st = trT("MẤT KẾT NỐI", "CONNECTION LOST");
+        sub = trT("Đang thử kết nối lại...", "Trying to reconnect...");
         role = RRed;
         us = UsbIndicator::Lost;
         break;
     case LinkDemo:
-        st = "CHẾ ĐỘ DEMO";
-        sub = "Dữ liệu giả lập, chưa có ESC";
+        st = trT("CHẾ ĐỘ DEMO", "DEMO MODE");
+        sub = trT("Dữ liệu giả lập, chưa có ESC", "Sample data, no ESC connected");
         role = RCyan;
         us = UsbIndicator::Demo;
         break;
@@ -2055,6 +2254,17 @@ void DashPage::setLink(Link l)
     styleLabel(mStatus, role);
     mSub->setText(sub);
     mUsb->setState(us);
+}
+
+void DashPage::setLink(Link l)
+{
+    if (l == mLink) {
+        return;
+    }
+
+    const Link prev = mLink;
+    mLink = l;
+    updateLinkUi();
 
     // Log tự động (bắt đầu khi có kết nối thật) thì dừng khi mất kết nối
     if (mRecAuto && mRecBtn->isChecked() && (l == LinkLost || l == LinkScanning)) {
@@ -2066,7 +2276,7 @@ void DashPage::setLink(Link l)
         mDetTimer->stop();
         mDetStage = DetIdle;
         setDetBusy(false);
-        setDetStatus("Mất kết nối khi đang thao tác - thao tác bị hủy", RRed);
+        setDetMsg(DetMsgLost, RRed);
     }
 
     if (l != LinkConnected) {
@@ -2139,12 +2349,15 @@ void DashPage::resetSession()
 {
     resetStats();
     mEvents.clear();
-    mLastFaultL->setText("Chưa có lỗi");
+    mHasLastFaultEvt = false;
+    mCurFaultRaw.clear();
+    mLastFaultL->setText(trT("Chưa có lỗi", "No faults"));
     styleLabel(mLastFaultL, RDim);
 }
 
 void DashPage::resetDisplay()
 {
+    mHasLive = false;
     mGIph->resetScale();
     mGRpm->resetScale();
     mGP->resetScale();
@@ -2159,7 +2372,7 @@ void DashPage::resetDisplay()
     mStage = StIdle;
     mStageFault = false;
     setStageUi();
-    setFault(0, "●  CHƯA CÓ DỮ LIỆU");
+    setFault(0, trT("●  CHƯA CÓ DỮ LIỆU", "●  NO DATA"));
 }
 
 void DashPage::setFault(int level, const QString &text)
@@ -2230,7 +2443,7 @@ void DashPage::onTick()
     }
 
     if (mLink == LinkConnected) {
-        const QString s = QString("Dữ liệu realtime  •  %1 Hz").arg(mRateHz, 0, 'f', 0);
+        const QString s = trT("Dữ liệu realtime  •  %1 Hz", "Live telemetry  •  %1 Hz").arg(mRateHz, 0, 'f', 0);
         if (s != mSub->text()) {
             mSub->setText(s);
         }
@@ -2262,11 +2475,15 @@ void DashPage::onPortScanDone(const QStringList &escPorts, const QStringList &ot
     mScanNextMs = mClock.elapsed() + kScanMs;
 
     // Không thấy ESC nhưng có cổng khác: báo tên để người dùng biết app đã bỏ qua chúng
-    mScanNote = (escPorts.isEmpty() && !otherPorts.isEmpty())
-            ? QString("Chưa thấy cổng USB của ESC (bỏ qua %1)").arg(otherPorts.join(", "))
+    mOtherPorts = (escPorts.isEmpty() && !otherPorts.isEmpty()) ? otherPorts : QStringList();
+    mScanNote = !mOtherPorts.isEmpty()
+            ? trT("Chưa thấy cổng USB của ESC (bỏ qua %1)",
+                  "No ESC USB port found (skipped %1)").arg(mOtherPorts.join(", "))
             : QString();
     if (mLink == LinkScanning) {
-        mSub->setText(mScanNote.isEmpty() ? QString("Cắm cáp USB vào ESC (tự động dò cổng)") : mScanNote);
+        mSub->setText(mScanNote.isEmpty()
+                      ? trT("Cắm cáp USB vào ESC (tự động dò cổng)", "Plug USB cable into ESC (auto-scan)")
+                      : mScanNote);
     }
 
     if (escPorts.isEmpty() || mVesc->isPortConnected()) {
@@ -2276,7 +2493,7 @@ void DashPage::onPortScanDone(const QStringList &escPorts, const QStringList &ot
     // và tự đóng cổng nếu ESC không trả lời.
     const QString port = escPorts.at(mScanTry++ % escPorts.size());
     if (mVesc->openSerialPort(port)) {
-        addEvent("Đã mở cổng USB của ESC: " + port.section('\\', -1), 0);
+        addEvent(trT("Đã mở cổng USB của ESC: ", "Opened ESC USB port: ") + port.section('\\', -1), 0);
     }
 }
 
@@ -2302,23 +2519,38 @@ void DashPage::onValues(MC_VALUES v, unsigned int)
     applyValues(v);
 }
 
-void DashPage::applyValues(const MC_VALUES &v)
+void DashPage::refreshLiveSubText()
 {
+    if (!mHasLive) {
+        return;
+    }
+    const MC_VALUES &v = mLastVal;
     const double rpm = rpmFromErpm(v.rpm);
-    const double iabs = std::fabs(v.current_motor);
     const double pin = v.v_in * v.current_in;
     const double rated = ratedRpm();
     const double f = thermalFactor(v.temp_mos);
+    mGRpm->setSubText(rated > 0.0
+                      ? trT("%1 % định mức", "%1 % rated").arg(vn(std::fabs(rpm) / rated * 100.0, 0))
+                      : QString("%1 ERPM").arg(vn(v.rpm, 0)));
+    mGIph->setSubText(trT("giới hạn %1 A", "limit %1 A").arg(vn(mCfg.iMax * f, 1)));
+    mGP->setSubText(trT("%1 % của %2 W", "%1 % of %2 W")
+                    .arg(vn(pin / kRatedPowerW * 100.0, 0), vn(kRatedPowerW, 0)));
+}
+
+void DashPage::applyValues(const MC_VALUES &v)
+{
+    mHasLive = true;
+    mLastVal = v;
+    const double rpm = rpmFromErpm(v.rpm);
+    const double iabs = std::fabs(v.current_motor);
+    const double pin = v.v_in * v.current_in;
     mMaxRpmSeen = qMax(mMaxRpmSeen, std::fabs(rpm));
 
     // ----- Đồng hồ và đồ thị -----
     mGRpm->setValue(rpm);
-    mGRpm->setSubText(rated > 0.0 ? QString("%1 % định mức").arg(vn(std::fabs(rpm) / rated * 100.0, 0))
-                                  : QString("%1 ERPM").arg(vn(v.rpm, 0)));
     mGIph->setValue(v.current_motor);
-    mGIph->setSubText(QString("giới hạn %1 A").arg(vn(mCfg.iMax * f, 1)));
     mGP->setValue(pin);
-    mGP->setSubText(QString("%1 % của %2 W").arg(vn(pin / kRatedPowerW * 100.0, 0), vn(kRatedPowerW, 0)));
+    refreshLiveSubText();
     mPlotRpm->push(0, rpm);
     mPlotI->push(0, v.current_motor);
 
@@ -2409,7 +2641,10 @@ void DashPage::setStageUi()
     QVector<int> roles;
     int idx = 0;
     if (mCfg.sensorMode == 0) {
-        names << "NGHỈ" << "ĐỊNH VỊ" << "VÒNG HỞ I-f" << "VÒNG KÍN";
+        names << trT("NGHỈ", "IDLE")
+              << trT("ĐỊNH VỊ", "ALIGN")
+              << trT("VÒNG HỞ I-f", "OPEN-LOOP I-f")
+              << trT("VÒNG KÍN", "CLOSED-LOOP");
         roles << RDim << ROrange << RYellow << RGreen;
         switch (mStage) {
         case StAlign: idx = 1; break;
@@ -2418,11 +2653,13 @@ void DashPage::setStageUi()
         default: idx = 3; break;
         }
     } else if (mCfg.sensorMode == 2) {
-        names << "NGHỈ" << "GÓC HALL" << "BỘ QUAN SÁT";
+        names << trT("NGHỈ", "IDLE")
+              << trT("GÓC HALL", "HALL")
+              << trT("BỘ QUAN SÁT", "OBSERVER");
         roles << RDim << ROrange << RGreen;
         idx = (mStage == StIdle) ? 0 : (mStage == StHall ? 1 : 2);
     } else {
-        names << "NGHỈ" << "ĐANG CHẠY";
+        names << trT("NGHỈ", "IDLE") << trT("ĐANG CHẠY", "RUNNING");
         roles << RDim << RGreen;
         idx = (mStage == StIdle) ? 0 : 1;
     }
@@ -2469,24 +2706,19 @@ void DashPage::updateProtection(const MC_VALUES &v)
         }
     }
     if (lvl != mThermLevel) {
-        QString txt;
         int role = RDim;
-        switch (lvl) {
-        case 0: txt = "BÌNH THƯỜNG"; role = RGreen; break;
-        case 1: txt = "MỨC 1 - ĐANG GIẢM DÒNG"; role = ROrange; break;
-        case 2: txt = "MỨC 2 - ĐÃ NGẮT PWM"; role = RRed; break;
-        default: txt = "CẢM BIẾN NTC BẤT THƯỜNG (HỞ / CHẬP?)"; role = RRed; break;
-        }
+        const QString txt = thermStateStr(lvl, &role);
         mThermState->setText(txt);
         styleLabel(mThermState, role);
         if (mThermLevel >= 0) {
-            addEvent(QString("Nhiệt độ MOSFET %1 °C: %2").arg(vn(tFet, 1), txt),
+            addEvent(trT("Nhiệt độ MOSFET %1 °C: %2", "MOSFET temp %1 °C: %2").arg(vn(tFet, 1), txt),
                      lvl == 0 ? 0 : (lvl == 1 ? 1 : 2));
         }
         mThermLevel = lvl;
     }
     const double f = ntcOk ? thermalFactor(tFet) : 1.0;
-    mThermInfo->setText(QString("Dòng cho phép %1 % (%2 A)  •  giảm dòng từ %3 °C, ngắt ở %4 °C")
+    mThermInfo->setText(trT("Dòng cho phép %1 % (%2 A)  •  giảm dòng từ %3 °C, ngắt ở %4 °C",
+                            "Allowed current %1 % (%2 A)  •  derate %3 °C, cutoff %4 °C")
                         .arg(vn(f * 100.0, 0), vn(c.iMax * f, 1), vn(c.tFetStart, 0),
                              vn(c.tFetEnd, 0)));
 
@@ -2512,18 +2744,13 @@ void DashPage::updateProtection(const MC_VALUES &v)
             }
         }
         if (vl != mVoltLevel) {
-            QString txt;
             int role = RGreen;
-            switch (vl) {
-            case 1: txt = "PIN YẾU - FIRMWARE GIẢM DÒNG"; role = ROrange; break;
-            case 2: txt = "THẤP ÁP"; role = RRed; break;
-            case 3: txt = "QUÁ ÁP"; role = RRed; break;
-            default: txt = "BÌNH THƯỜNG"; role = RGreen; break;
-            }
+            const QString txt = voltStateStr(vl, &role);
             mVoltState->setText(txt);
             styleLabel(mVoltState, role);
             if (mVoltLevel >= 0) {
-                addEvent(QString("Điện áp bus %1 V: %2").arg(vn(v.v_in, 1), txt), vl == 0 ? 0 : (vl == 1 ? 1 : 2));
+                addEvent(trT("Điện áp bus %1 V: %2", "Bus voltage %1 V: %2").arg(vn(v.v_in, 1), txt),
+                         vl == 0 ? 0 : (vl == 1 ? 1 : 2));
             }
             mVoltLevel = vl;
         }
@@ -2531,6 +2758,7 @@ void DashPage::updateProtection(const MC_VALUES &v)
 
     // ----- Mã lỗi từ ESC -----
     const QString rawName = v.fault_str.isEmpty() ? Commands::faultToStr(v.fault_code) : v.fault_str;
+    mCurFaultRaw = rawName;
     if (fc != mLastFault) {
         if (fc != 0) {
             ++mFaultCount;
@@ -2540,19 +2768,76 @@ void DashPage::updateProtection(const MC_VALUES &v)
             if (isVoltFault(fc)) {
                 ++mVoltCount;
             }
-            addEvent(QString("LỖI %1: %2  (V %3 V, I %4 A, T_FET %5 °C)")
+            mHasLastFaultEvt = true;
+            mLastFaultEvtTime = QDateTime::currentDateTime().toString("HH:mm:ss");
+            mLastFaultEvtCode = fc;
+            mLastFaultEvtRaw = rawName;
+            mLastFaultEvtV = v.v_in;
+            mLastFaultEvtI = v.current_motor;
+            mLastFaultEvtT = tFet;
+            addEvent(trT("LỖI %1: %2  (V %3 V, I %4 A, T_FET %5 °C)",
+                         "FAULT %1: %2  (V %3 V, I %4 A, T_FET %5 °C)")
                      .arg(fc).arg(faultVi(fc, rawName), vn(v.v_in, 1), vn(v.current_motor, 1),
                                   vn(tFet, 1)), 2);
         } else {
-            addEvent("Hết lỗi, ESC trở về hoạt động bình thường", 0);
+            addEvent(trT("Hết lỗi, ESC trở về hoạt động bình thường",
+                         "Fault cleared, ESC returned to normal operation"), 0);
         }
         mLastFault = fc;
     }
 
     if (fc == 0) {
-        setFault(1, "●  HOẠT ĐỘNG BÌNH THƯỜNG");
+        setFault(1, trT("●  HOẠT ĐỘNG BÌNH THƯỜNG", "●  NORMAL OPERATION"));
     } else {
-        setFault(2, "●  LỖI: " + faultVi(fc, rawName));
+        setFault(2, trT("●  LỖI: ", "●  FAULT: ") + faultVi(fc, rawName));
+    }
+}
+
+void DashPage::refreshThermVoltUi()
+{
+    if (mThermLevel >= 0) {
+        int role = RDim;
+        mThermState->setText(thermStateStr(mThermLevel, &role));
+        styleLabel(mThermState, role);
+    }
+    if (mVoltLevel >= 0) {
+        int role = RGreen;
+        mVoltState->setText(voltStateStr(mVoltLevel, &role));
+        styleLabel(mVoltState, role);
+    }
+    if (mHasLive) {
+        const Cfg &c = mCfg;
+        const double tFet = mLastVal.temp_mos;
+        const bool ntcOk = tFet > kNtcMin && tFet < kNtcMax;
+        const double f = ntcOk ? thermalFactor(tFet) : 1.0;
+        mThermInfo->setText(trT("Dòng cho phép %1 % (%2 A)  •  giảm dòng từ %3 °C, ngắt ở %4 °C",
+                                "Allowed current %1 % (%2 A)  •  derate %3 °C, cutoff %4 °C")
+                            .arg(vn(f * 100.0, 0), vn(c.iMax * f, 1), vn(c.tFetStart, 0),
+                                 vn(c.tFetEnd, 0)));
+    }
+}
+
+void DashPage::refreshFaultUi()
+{
+    if (!mHasLive) {
+        setFault(0, trT("●  CHƯA CÓ DỮ LIỆU", "●  NO DATA"));
+    } else if (mLastFault == 0) {
+        setFault(1, trT("●  HOẠT ĐỘNG BÌNH THƯỜNG", "●  NORMAL OPERATION"));
+    } else {
+        setFault(2, trT("●  LỖI: ", "●  FAULT: ") + faultVi(mLastFault, mCurFaultRaw));
+    }
+    if (mHasLastFaultEvt) {
+        mLastFaultL->setText(QString("%1  ").arg(mLastFaultEvtTime)
+                             + trT("LỖI %1: %2  (V %3 V, I %4 A, T_FET %5 °C)",
+                                   "FAULT %1: %2  (V %3 V, I %4 A, T_FET %5 °C)")
+                               .arg(mLastFaultEvtCode)
+                               .arg(faultVi(mLastFaultEvtCode, mLastFaultEvtRaw),
+                                    vn(mLastFaultEvtV, 1), vn(mLastFaultEvtI, 1),
+                                    vn(mLastFaultEvtT, 1)));
+        styleLabel(mLastFaultL, RRed);
+    } else if (mEvents.isEmpty() || mLastFaultL->text() == "Chưa có lỗi" || mLastFaultL->text() == "No faults") {
+        mLastFaultL->setText(trT("Chưa có lỗi", "No faults"));
+        styleLabel(mLastFaultL, RDim);
     }
 }
 
@@ -2654,7 +2939,9 @@ void DashPage::onRecToggled(bool on)
     } else {
         stopLog();
     }
-    mRecBtn->setText(on && mLogFile.isOpen() ? "■  DỪNG GHI" : "●  GHI LOG");
+    mRecBtn->setText(on && mLogFile.isOpen()
+                     ? trT("■  DỪNG GHI", "■  STOP LOG")
+                     : trT("●  GHI LOG", "●  RECORD LOG"));
 }
 
 void DashPage::onOpenFolder()
@@ -2664,7 +2951,8 @@ void DashPage::onOpenFolder()
 
 void DashPage::onChooseFolder()
 {
-    const QString d = QFileDialog::getExistingDirectory(nullptr, "Chọn thư mục lưu file log", logDir());
+    const QString d = QFileDialog::getExistingDirectory(nullptr,
+        trT("Chọn thư mục lưu file log", "Select log output folder"), logDir());
     if (d.isEmpty()) {
         return;
     }
@@ -2672,6 +2960,7 @@ void DashPage::onChooseFolder()
     setSettingValue("logDir", d);
     mLogInfo->setToolTip(QDir::toNativeSeparators(d));
     if (!mLogFile.isOpen()) {
+        mLogInfoState = 0;
         mLogInfo->setText(folderText());
     }
 }
@@ -2687,11 +2976,15 @@ void DashPage::startLog()
     mLogFile.setFileName(mLogPath);
 
     if (!mLogFile.open(QIODevice::WriteOnly | QIODevice::Text)) {
-        mLogInfo->setText("Không tạo được file log: " + mLogPath);
+        mLogInfoState = 3;
+        mLogInfoName = mLogPath;
+        mLogInfo->setText(trT("Không tạo được file log: ", "Cannot create log file: ") + mLogPath);
         QSignalBlocker b(mRecBtn);
         mRecBtn->setChecked(false);
         return;
     }
+
+    mLogInfoState = 1;
 
     mLogStream.setDevice(&mLogFile);
     mLogStream << "time_s,timestamp,stage,v_in_V,i_in_A,p_in_W,i_phase_A,id_A,iq_A,vd_V,vq_V,"
@@ -2722,42 +3015,74 @@ void DashPage::stopLog()
         s.setCodec("UTF-8");
         s.setGenerateByteOrderMark(true);
 
-        s << "TỔNG KẾT PHIÊN ĐO - ESC MONITOR (BLDC 250 W, FOC KHÔNG CẢM BIẾN)\n";
-        s << "==============================================================\n";
-        s << "File dữ liệu              : " << fi.fileName() << (mLogIsDemo ? "  (DEMO)" : "") << "\n";
-        s << "Bắt đầu ghi               : "
-          << QDateTime::currentDateTime().addSecs(-qint64(dur)).toString("yyyy-MM-dd HH:mm:ss") << "\n";
-        s << "Thời gian ghi             : " << vn(dur, 1) << " s (" << fmtDuration(qint64(dur)) << ")\n";
-        s << "Số mẫu                    : " << mLogRows << "\n";
-        s << "Tần số lấy mẫu TB         : " << vn(dur > 0 ? double(mLogRows) / dur : 0.0, 1) << " Hz\n\n";
+        if (gLangEn) {
+            s << "SESSION SUMMARY - ESC MONITOR (BLDC 250 W, SENSORLESS FOC)\n";
+            s << "==========================================================\n";
+            s << "Data file                 : " << fi.fileName() << (mLogIsDemo ? "  (DEMO)" : "") << "\n";
+            s << "Started at                : "
+              << QDateTime::currentDateTime().addSecs(-qint64(dur)).toString("yyyy-MM-dd HH:mm:ss") << "\n";
+            s << "Duration                  : " << vn(dur, 1) << " s (" << fmtDuration(qint64(dur)) << ")\n";
+            s << "Samples                   : " << mLogRows << "\n";
+            s << "Avg sample rate           : " << vn(dur > 0 ? double(mLogRows) / dur : 0.0, 1) << " Hz\n\n";
 
-        s << "THÔNG SỐ ĐANG DÙNG\n------------------\n";
-        s << "Nguồn cấu hình            : " << (mLogIsDemo ? QString("DEMO")
-                                                          : (c.readAt.isEmpty() ? QString("mặc định (chưa đọc ESC)")
-                                                                                : "ESC, đọc lúc " + c.readAt)) << "\n";
-        s << "Hệ pin                    : " << battNominal() << " V (dòng định mức " << vn(ratedCurrent(), 0) << " A)\n";
-        s << "Số cặp cực / λ            : " << vn(polePairs(), 0) << " / " << vn(c.lambda * 1e3, 3) << " mWb\n";
-        s << "Chế độ cảm biến           : " << sensorModeVi(c.sensorMode) << "\n";
-        s << "Dòng motor tối đa         : " << vn(c.iMax, 1) << " A\n";
-        s << "Ngưỡng nhiệt MOSFET       : mức 1 " << vn(c.tFetStart, 0) << " °C, mức 2 " << vn(c.tFetEnd, 0) << " °C\n";
-        s << "Ngưỡng điện áp            : thấp áp " << vn(c.vMin, 1) << " V, pin yếu " << vn(c.cutStart, 1)
-          << "–" << vn(c.cutEnd, 1) << " V, quá áp " << vn(c.vMax, 1) << " V\n\n";
+            s << "ACTIVE PARAMETERS\n-----------------\n";
+            s << "Config source             : " << (mLogIsDemo ? QString("DEMO")
+                                                              : (c.readAt.isEmpty() ? QString("default (ESC not read)")
+                                                                                    : "ESC, read at " + c.readAt)) << "\n";
+            s << "Battery system            : " << battNominal() << " V (rated current " << vn(ratedCurrent(), 0) << " A)\n";
+            s << "Pole pairs / λ            : " << vn(polePairs(), 0) << " / " << vn(c.lambda * 1e3, 3) << " mWb\n";
+            s << "Sensor mode               : " << sensorModeVi(c.sensorMode) << "\n";
+            s << "Max motor current         : " << vn(c.iMax, 1) << " A\n";
+            s << "MOSFET temp thresholds    : tier 1 " << vn(c.tFetStart, 0) << " °C, tier 2 " << vn(c.tFetEnd, 0) << " °C\n";
+            s << "Voltage thresholds        : under " << vn(c.vMin, 1) << " V, low " << vn(c.cutStart, 1)
+              << "–" << vn(c.cutEnd, 1) << " V, over " << vn(c.vMax, 1) << " V\n\n";
 
-        s << "BẢO VỆ\n------\n";
-        s << "Nhiệt độ MOSFET cao nhất  : " << vn(mMaxTempFet, 1) << " °C (mục tiêu ≤ " << vn(kFetTempTarget, 0) << " °C)\n";
-        s << "Điện áp bus thấp / cao    : " << vn(mMinVin, 1) << " / " << vn(mMaxVin, 1) << " V\n";
-        s << "Số lần báo lỗi            : " << mFaultCount << " (quá nhiệt " << mOtCount
-          << ", điện áp " << mVoltCount << ")\n\n";
+            s << "PROTECTION\n----------\n";
+            s << "Peak MOSFET temperature   : " << vn(mMaxTempFet, 1) << " °C (target <= " << vn(kFetTempTarget, 0) << " °C)\n";
+            s << "Bus voltage min / max     : " << vn(mMinVin, 1) << " / " << vn(mMaxVin, 1) << " V\n";
+            s << "Fault count               : " << mFaultCount << " (over-temp " << mOtCount
+              << ", voltage " << mVoltCount << ")\n\n";
+        } else {
+            s << "TỔNG KẾT PHIÊN ĐO - ESC MONITOR (BLDC 250 W, FOC KHÔNG CẢM BIẾN)\n";
+            s << "==============================================================\n";
+            s << "File dữ liệu              : " << fi.fileName() << (mLogIsDemo ? "  (DEMO)" : "") << "\n";
+            s << "Bắt đầu ghi               : "
+              << QDateTime::currentDateTime().addSecs(-qint64(dur)).toString("yyyy-MM-dd HH:mm:ss") << "\n";
+            s << "Thời gian ghi             : " << vn(dur, 1) << " s (" << fmtDuration(qint64(dur)) << ")\n";
+            s << "Số mẫu                    : " << mLogRows << "\n";
+            s << "Tần số lấy mẫu TB         : " << vn(dur > 0 ? double(mLogRows) / dur : 0.0, 1) << " Hz\n\n";
+
+            s << "THÔNG SỐ ĐANG DÙNG\n------------------\n";
+            s << "Nguồn cấu hình            : " << (mLogIsDemo ? QString("DEMO")
+                                                              : (c.readAt.isEmpty() ? QString("mặc định (chưa đọc ESC)")
+                                                                                    : "ESC, đọc lúc " + c.readAt)) << "\n";
+            s << "Hệ pin                    : " << battNominal() << " V (dòng định mức " << vn(ratedCurrent(), 0) << " A)\n";
+            s << "Số cặp cực / λ            : " << vn(polePairs(), 0) << " / " << vn(c.lambda * 1e3, 3) << " mWb\n";
+            s << "Chế độ cảm biến           : " << sensorModeVi(c.sensorMode) << "\n";
+            s << "Dòng motor tối đa         : " << vn(c.iMax, 1) << " A\n";
+            s << "Ngưỡng nhiệt MOSFET       : mức 1 " << vn(c.tFetStart, 0) << " °C, mức 2 " << vn(c.tFetEnd, 0) << " °C\n";
+            s << "Ngưỡng điện áp            : thấp áp " << vn(c.vMin, 1) << " V, pin yếu " << vn(c.cutStart, 1)
+              << "–" << vn(c.cutEnd, 1) << " V, quá áp " << vn(c.vMax, 1) << " V\n\n";
+
+            s << "BẢO VỆ\n------\n";
+            s << "Nhiệt độ MOSFET cao nhất  : " << vn(mMaxTempFet, 1) << " °C (mục tiêu ≤ " << vn(kFetTempTarget, 0) << " °C)\n";
+            s << "Điện áp bus thấp / cao    : " << vn(mMinVin, 1) << " / " << vn(mMaxVin, 1) << " V\n";
+            s << "Số lần báo lỗi            : " << mFaultCount << " (quá nhiệt " << mOtCount
+              << ", điện áp " << mVoltCount << ")\n\n";
+        }
 
         if (!mEvents.isEmpty()) {
-            s << "SỰ KIỆN\n-------\n";
+            s << (gLangEn ? "EVENTS\n------\n" : "SỰ KIỆN\n-------\n");
             for (int i = 0; i < mEvents.size(); ++i) {
                 s << mEvents.at(i) << "\n";
             }
         }
     }
 
-    mLogInfo->setText(QString("Đã lưu: %1\n%2 mẫu").arg(fi.fileName()).arg(mLogRows));
+    mLogInfoState = 2;
+    mLogInfoName = fi.fileName();
+    mLogInfoRows = mLogRows;
+    mLogInfo->setText(trT("Đã lưu: %1\n%2 mẫu", "Saved: %1\n%2 samples").arg(fi.fileName()).arg(mLogRows));
 }
 
 void DashPage::logSample(const MC_VALUES &v, double rpm, double iabs)
@@ -2794,7 +3119,8 @@ void DashPage::updateLogInfo()
         return;
     }
 
-    const QString s = QString("● ĐANG GHI  %1\n%2 mẫu  •  %3")
+    mLogInfoState = 1;
+    const QString s = trT("● ĐANG GHI  %1\n%2 mẫu  •  %3", "● RECORDING  %1\n%2 samples  •  %3")
             .arg(QFileInfo(mLogPath).fileName())
             .arg(mLogRows)
             .arg(fmtDuration(mLogClock.elapsed() / 1000));
@@ -2809,6 +3135,74 @@ void DashPage::updateLogInfo()
 void DashPage::setDetStatus(const QString &text, int role)
 {
     setBadge(mDetStatus, text, role);
+}
+
+void DashPage::setDetMsg(DetMsg msg, int role, int arg)
+{
+    mDetMsg = msg;
+    mDetMsgRole = role;
+    mDetMsgArg = arg;
+    QString txt;
+    switch (msg) {
+    case DetMsgReady:
+        txt = trT("SẴN SÀNG", "READY"); break;
+    case DetMsgLost:
+        txt = trT("Mất kết nối khi đang thao tác - thao tác bị hủy",
+                  "Connection lost during operation - canceled"); break;
+    case DetMsgNoConn:
+        txt = trT("Chưa kết nối ESC", "ESC not connected"); break;
+    case DetMsgBackupFail:
+        txt = trT("Không sao lưu được cấu hình, đã HỦY detect",
+                  "Failed to back up config - detection CANCELED"); break;
+    case DetMsgRunning:
+        txt = trT("ĐANG DETECT - motor đang quay, KHÔNG rút cáp, KHÔNG tắt app...",
+                  "DETECTING - motor is spinning, DO NOT unplug cable or close app..."); break;
+    case DetMsgDone:
+        txt = trT("HOÀN TẤT - đối chiếu các giá trị ở bảng bên trái",
+                  "DONE - verify the values in the left panel"); break;
+    case DetMsgReading:
+        txt = trT("Đang đọc cấu hình từ ESC...", "Reading config from ESC..."); break;
+    case DetMsgMeasRL:
+        txt = trT("ĐANG ĐO R & L...", "MEASURING R & L..."); break;
+    case DetMsgRLFail:
+        txt = trT("ĐO R & L THẤT BẠI - kiểm tra dây motor và nguồn",
+                  "R & L MEASUREMENT FAILED - check motor wires and power"); break;
+    case DetMsgRLOk:
+        txt = trT("Đo xong (kết quả CHƯA ghi vào ESC)",
+                  "Done (result NOT written to ESC)"); break;
+    case DetMsgBackingUp:
+        txt = trT("Đang sao lưu cấu hình hiện tại...", "Backing up current config..."); break;
+    case DetMsgDetectDone:
+        txt = trT("Detect xong (mã trả về %1). Đang đọc lại cấu hình...",
+                  "Detection finished (code %1). Reloading config...").arg(arg); break;
+    case DetMsgReadXmlFail:
+        txt = trT("Không đọc được file cấu hình", "Cannot read config file"); break;
+    case DetMsgRestoring:
+        txt = trT("Đang ghi lại cấu hình cũ vào ESC...", "Writing previous config to ESC..."); break;
+    case DetMsgRestored:
+        txt = trT("Đã khôi phục. Đang đọc lại cấu hình...", "Restored. Reloading config..."); break;
+    case DetMsgEstop:
+        txt = trT("ĐÃ GỬI LỆNH DỪNG. Nếu motor vẫn quay, hãy NGẮT NGUỒN",
+                  "STOP SENT. If motor keeps spinning, DISCONNECT POWER"); break;
+    case DetMsgTimeout:
+        txt = trT("Hết thời gian chờ ESC phản hồi. Kiểm tra kết nối/nguồn rồi thử lại",
+                  "Timed out waiting for ESC response. Check connection/power and retry"); break;
+    }
+    setDetStatus(txt, role);
+}
+
+void DashPage::refreshRLUi()
+{
+    if (!mRLres) {
+        return;
+    }
+    switch (mRLState) {
+    case 1: mRLres->setText(trT("Đang đo...", "Measuring...")); break;
+    case 2: mRLres->setText(trT("Đo thất bại (R ≤ 0)", "Measurement failed (R <= 0)")); break;
+    case 3: mRLres->setText(QString("R = %1 mΩ     L = %2 µH")
+                            .arg(vn(mLastR * 1e3, 2), vn(mLastL * 1e6, 1))); break;
+    default: mRLres->setText(trT("Chưa đo", "Not measured")); break;
+    }
 }
 
 void DashPage::setDetBusy(bool busy)
@@ -2829,13 +3223,14 @@ void DashPage::fillConfig()
     const Cfg &c = mCfg;
     const bool have = (mLink == LinkDemo) || !c.readAt.isEmpty();
     if (mLink == LinkDemo) {
-        mCfgSrc->setText("Nguồn: cấu hình giả lập (DEMO)");
+        mCfgSrc->setText(trT("Nguồn: cấu hình giả lập (DEMO)", "Source: sample config (DEMO)"));
     } else if (mCfgEsc.valid) {
-        mCfgSrc->setText("Nguồn: ESC, đọc lúc " + c.readAt);
+        mCfgSrc->setText(trT("Nguồn: ESC, đọc lúc %1", "Source: ESC, read at %1").arg(c.readAt));
     } else if (!c.readAt.isEmpty()) {
-        mCfgSrc->setText("Nguồn: ESC, đọc lúc " + c.readAt + " (hiện chưa kết nối lại)");
+        mCfgSrc->setText(trT("Nguồn: ESC, đọc lúc %1 (hiện chưa kết nối lại)",
+                             "Source: ESC, read at %1 (currently disconnected)").arg(c.readAt));
     } else {
-        mCfgSrc->setText("Chưa đọc được cấu hình từ ESC");
+        mCfgSrc->setText(trT("Chưa đọc được cấu hình từ ESC", "ESC config not read yet"));
     }
 
     auto put = [have](QLabel *l, const QString &s) { l->setText(have ? s : QString("--")); };
@@ -2865,7 +3260,8 @@ void DashPage::onConfUpdated()
             applyCfgToUi();
         }
         if (first && mDetStage == DetIdle) {
-            addEvent(QString("Đã đọc cấu hình ESC: %1 cặp cực, λ %2 mWb, I max %3 A, %4")
+            addEvent(trT("Đã đọc cấu hình ESC: %1 cặp cực, λ %2 mWb, I max %3 A, %4",
+                         "Read ESC config: %1 pole pairs, λ %2 mWb, I max %3 A, %4")
                      .arg(vn(std::floor(mCfgEsc.poles / 2.0), 0), vn(mCfgEsc.lambda * 1e3, 2),
                           vn(mCfgEsc.iMax, 0), sensorModeVi(mCfgEsc.sensorMode)), 0);
         }
@@ -2880,14 +3276,15 @@ void DashPage::onConfUpdated()
             mDetStage = DetIdle;
             setDetBusy(false);
             mBackupPath.clear();
-            setDetStatus("Không sao lưu được cấu hình, đã HỦY detect", RRed);
-            addEvent("Detect: không sao lưu được cấu hình, đã hủy", 2);
+            setDetMsg(DetMsgBackupFail, RRed);
+            addEvent(trT("Detect: không sao lưu được cấu hình, đã hủy",
+                         "Detect: failed to back up config, canceled"), 2);
             return;
         }
 
-        addEvent("Đã sao lưu cấu hình ESC: " + QFileInfo(mBackupPath).fileName(), 0);
+        addEvent(trT("Đã sao lưu cấu hình ESC: ", "Backed up ESC config: ") + QFileInfo(mBackupPath).fileName(), 0);
         mDetStage = DetRunning;
-        setDetStatus("ĐANG DETECT - motor đang quay, KHÔNG rút cáp, KHÔNG tắt app...", ROrange);
+        setDetMsg(DetMsgRunning, ROrange);
         mVesc->commands()->detectAllFoc(false, mSpLoss->value(), mSpIinMin->value(),
                                         mSpIinMax->value(), mSpOpenRpm->value(),
                                         mSpSlErpm->value());
@@ -2896,14 +3293,14 @@ void DashPage::onConfUpdated()
         mDetTimer->stop();
         mDetStage = DetIdle;
         setDetBusy(false);
-        setDetStatus("HOÀN TẤT - đối chiếu các giá trị ở bảng bên trái", RGreen);
+        setDetMsg(DetMsgDone, RGreen);
     }
 }
 
 void DashPage::onReadConf()
 {
     if (!mVesc->isPortConnected() || mLink != LinkConnected) {
-        setDetStatus("Chưa kết nối ESC", RRed);
+        setDetMsg(DetMsgNoConn, RRed);
         return;
     }
     if (mDetStage != DetIdle) {
@@ -2912,7 +3309,7 @@ void DashPage::onReadConf()
 
     mDetStage = DetReading;
     setDetBusy(true);
-    setDetStatus("Đang đọc cấu hình từ ESC...", RCyan);
+    setDetMsg(DetMsgReading, RCyan);
     mVesc->commands()->getMcconf();
     mDetTimer->start(8000);
 }
@@ -2920,16 +3317,19 @@ void DashPage::onReadConf()
 void DashPage::onDetectRL()
 {
     if (!mVesc->isPortConnected() || mLink != LinkConnected) {
-        setDetStatus("Chưa kết nối ESC", RRed);
+        setDetMsg(DetMsgNoConn, RRed);
         return;
     }
     if (mDetStage != DetIdle) {
         return;
     }
 
-    const QMessageBox::StandardButton r = QMessageBox::warning(nullptr, "Đo R & L",
-        "Motor sẽ phát tiếng ồn và rung nhẹ trong vài giây.\n"
-        "Phép đo này KHÔNG ghi gì vào ESC.\n\nTiếp tục?",
+    const QMessageBox::StandardButton r = QMessageBox::warning(nullptr,
+        trT("Đo R & L", "Measure R & L"),
+        trT("Motor sẽ phát tiếng ồn và rung nhẹ trong vài giây.\n"
+            "Phép đo này KHÔNG ghi gì vào ESC.\n\nTiếp tục?",
+            "The motor will emit noise and vibrate slightly for a few seconds.\n"
+            "This measurement does NOT write anything to the ESC.\n\nContinue?"),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (r != QMessageBox::Yes) {
         return;
@@ -2937,8 +3337,9 @@ void DashPage::onDetectRL()
 
     mDetStage = DetRL;
     setDetBusy(true);
-    mRLres->setText("Đang đo...");
-    setDetStatus("ĐANG ĐO R & L...", ROrange);
+    mRLState = 1;
+    refreshRLUi();
+    setDetMsg(DetMsgMeasRL, ROrange);
     mVesc->commands()->measureRL();
     mDetTimer->start(30000);
 }
@@ -2954,32 +3355,42 @@ void DashPage::onRLReceived(double r, double l, double)
     setDetBusy(false);
 
     if (r <= 0.0) {
-        mRLres->setText("Đo thất bại (R ≤ 0)");
-        setDetStatus("ĐO R & L THẤT BẠI - kiểm tra dây motor và nguồn", RRed);
-        addEvent("Đo R & L thất bại", 2);
+        mRLState = 2;
+        refreshRLUi();
+        setDetMsg(DetMsgRLFail, RRed);
+        addEvent(trT("Đo R & L thất bại", "R & L measurement failed"), 2);
         return;
     }
 
-    mRLres->setText(QString("R = %1 mΩ     L = %2 µH").arg(vn(r * 1e3, 2), vn(l * 1e6, 1)));
-    setDetStatus("Đo xong (kết quả CHƯA ghi vào ESC)", RGreen);
-    addEvent(QString("Đo R & L: R %1 mΩ, L %2 µH").arg(vn(r * 1e3, 2), vn(l * 1e6, 1)), 0);
+    mRLState = 3;
+    mLastR = r;
+    mLastL = l;
+    refreshRLUi();
+    setDetMsg(DetMsgRLOk, RGreen);
+    addEvent(trT("Đo R & L: R %1 mΩ, L %2 µH", "Measured R & L: R %1 mΩ, L %2 µH")
+             .arg(vn(r * 1e3, 2), vn(l * 1e6, 1)), 0);
 }
 
 void DashPage::onDetectAll()
 {
     if (!mVesc->isPortConnected() || mLink != LinkConnected) {
-        setDetStatus("Chưa kết nối ESC", RRed);
+        setDetMsg(DetMsgNoConn, RRed);
         return;
     }
     if (mDetStage != DetIdle) {
         return;
     }
 
-    const QMessageBox::StandardButton r = QMessageBox::warning(nullptr, "Detect FOC và áp dụng",
-        "Motor sẽ QUAY và cấu hình FOC trong ESC SẼ BỊ GHI ĐÈ.\n\n"
-        "• Nhấc bánh xe khỏi mặt đất / tháo xích, motor không tải, cố định chắc\n"
-        "• Nguồn đủ dòng, dây và đầu nối chắc chắn\n"
-        "• App sẽ tự sao lưu cấu hình hiện tại trước khi chạy\n\nTiếp tục?",
+    const QMessageBox::StandardButton r = QMessageBox::warning(nullptr,
+        trT("Detect FOC và áp dụng", "Detect FOC & Apply"),
+        trT("Motor sẽ QUAY và cấu hình FOC trong ESC SẼ BỊ GHI ĐÈ.\n\n"
+            "• Nhấc bánh xe khỏi mặt đất / tháo xích, motor không tải, cố định chắc\n"
+            "• Nguồn đủ dòng, dây và đầu nối chắc chắn\n"
+            "• App sẽ tự sao lưu cấu hình hiện tại trước khi chạy\n\nTiếp tục?",
+            "The motor WILL SPIN and the FOC config in the ESC WILL BE OVERWRITTEN.\n\n"
+            "• Lift the wheel / remove the chain, keep the motor unloaded and firmly mounted\n"
+            "• Ensure adequate power supply and secure wires/connectors\n"
+            "• The app will automatically back up the current config first\n\nContinue?"),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (r != QMessageBox::Yes) {
         return;
@@ -2987,7 +3398,7 @@ void DashPage::onDetectAll()
 
     mDetStage = DetBackup;
     setDetBusy(true);
-    setDetStatus("Đang sao lưu cấu hình hiện tại...", RCyan);
+    setDetMsg(DetMsgBackingUp, RCyan);
     mVesc->commands()->getMcconf();
     mDetTimer->start(8000);
 }
@@ -2999,9 +3410,10 @@ void DashPage::onDetectAllDone(int res)
     }
 
     mDetTimer->stop();
-    addEvent(QString("Detect FOC kết thúc, mã trả về = %1").arg(res), res >= 0 ? 0 : 2);
+    addEvent(trT("Detect FOC kết thúc, mã trả về = %1", "Detect FOC finished, return code = %1").arg(res),
+             res >= 0 ? 0 : 2);
     mDetStage = DetReading;
-    setDetStatus(QString("Detect xong (mã trả về %1). Đang đọc lại cấu hình...").arg(res), RCyan);
+    setDetMsg(DetMsgDetectDone, RCyan, res);
     mVesc->commands()->getMcconf();
     mDetTimer->start(8000);
 }
@@ -3009,7 +3421,7 @@ void DashPage::onDetectAllDone(int res)
 void DashPage::onRestoreConf()
 {
     if (!mVesc->isPortConnected() || mLink != LinkConnected) {
-        setDetStatus("Chưa kết nối ESC", RRed);
+        setDetMsg(DetMsgNoConn, RRed);
         return;
     }
     if (mDetStage != DetIdle) {
@@ -3018,28 +3430,33 @@ void DashPage::onRestoreConf()
 
     QString path = mBackupPath;
     if (path.isEmpty() || !QFile::exists(path)) {
-        path = QFileDialog::getOpenFileName(nullptr, "Chọn file sao lưu cấu hình (.xml)",
-                                            logDir(), "Cấu hình ESC (*.xml)");
+        path = QFileDialog::getOpenFileName(nullptr,
+            trT("Chọn file sao lưu cấu hình (.xml)", "Select config backup file (.xml)"),
+            logDir(),
+            trT("Cấu hình ESC (*.xml)", "ESC Config (*.xml)"));
         if (path.isEmpty()) {
             return;
         }
     }
 
-    const QMessageBox::StandardButton r = QMessageBox::warning(nullptr, "Khôi phục cấu hình",
-        "Ghi lại cấu hình motor từ file:\n" + QDir::toNativeSeparators(path) + "\n\nTiếp tục?",
+    const QMessageBox::StandardButton r = QMessageBox::warning(nullptr,
+        trT("Khôi phục cấu hình", "Restore Config"),
+        trT("Ghi lại cấu hình motor từ file:\n%1\n\nTiếp tục?",
+            "Write motor config back from file:\n%1\n\nContinue?")
+        .arg(QDir::toNativeSeparators(path)),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (r != QMessageBox::Yes) {
         return;
     }
 
     if (!mVesc->mcConfig()->loadXml(path, "MCConfiguration")) {
-        setDetStatus("Không đọc được file cấu hình", RRed);
+        setDetMsg(DetMsgReadXmlFail, RRed);
         return;
     }
 
     mDetStage = DetRestoring;
     setDetBusy(true);
-    setDetStatus("Đang ghi lại cấu hình cũ vào ESC...", ROrange);
+    setDetMsg(DetMsgRestoring, ROrange);
     mVesc->commands()->setMcconf(false);
     mDetTimer->start(10000);
 }
@@ -3051,9 +3468,9 @@ void DashPage::onAck(QString)
     }
 
     mDetTimer->stop();
-    addEvent("Đã khôi phục cấu hình ESC từ bản sao lưu", 1);
+    addEvent(trT("Đã khôi phục cấu hình ESC từ bản sao lưu", "Restored ESC config from backup"), 1);
     mDetStage = DetReading;
-    setDetStatus("Đã khôi phục. Đang đọc lại cấu hình...", RCyan);
+    setDetMsg(DetMsgRestored, RCyan);
     mVesc->commands()->getMcconf();
     mDetTimer->start(8000);
 }
@@ -3064,7 +3481,7 @@ void DashPage::onAck(QString)
 void DashPage::setRotorPos(bool on)
 {
     mPosOn = on;
-    mBtnPos->setText(on ? "TẮT HIỂN THỊ" : "BẬT HIỂN THỊ");
+    mBtnPos->setText(on ? trT("TẮT HIỂN THỊ", "HIDE ANGLE") : trT("BẬT HIỂN THỊ", "SHOW ANGLE"));
     if (mLink == LinkConnected) {
         mVesc->commands()->setDetect(on ? DISP_POS_MODE_OBSERVER : DISP_POS_MODE_NONE);
     }
@@ -3087,8 +3504,8 @@ void DashPage::onEstop()
     mDetTimer->stop();
     mDetStage = DetIdle;
     setDetBusy(false);
-    setDetStatus("ĐÃ GỬI LỆNH DỪNG. Nếu motor vẫn quay, hãy NGẮT NGUỒN", RRed);
-    addEvent("Đã bấm DỪNG KHẨN CẤP", 2);
+    setDetMsg(DetMsgEstop, RRed);
+    addEvent(trT("Đã bấm DỪNG KHẨN CẤP", "Pressed EMERGENCY STOP"), 2);
 }
 
 void DashPage::onDetTimeout()
@@ -3099,8 +3516,9 @@ void DashPage::onDetTimeout()
 
     mDetStage = DetIdle;
     setDetBusy(false);
-    setDetStatus("Hết thời gian chờ ESC phản hồi. Kiểm tra kết nối/nguồn rồi thử lại", RRed);
-    addEvent("Thiết lập motor: hết thời gian chờ phản hồi", 2);
+    setDetMsg(DetMsgTimeout, RRed);
+    addEvent(trT("Thiết lập motor: hết thời gian chờ phản hồi",
+                 "Motor setup: response timed out"), 2);
 }
 
 // ===========================================================================
@@ -3131,10 +3549,17 @@ MiniDash::MiniDash(VescInterface *vesc, QWidget *parent)
     mView->setViewportUpdateMode(QGraphicsView::MinimalViewportUpdate);
 
     mPage = new DashPage(vesc);
+    setWindowTitle(trT("ESC Monitor - BLDC 250 W, FOC không cảm biến",
+                       "ESC Monitor - BLDC 250 W, Sensorless FOC"));
     mProxy = mScene->addWidget(mPage);
     mView->setBackgroundBrush(th().bgTop);
     connect(mPage, &DashPage::themeChanged, this, [this]() {
         mView->setBackgroundBrush(th().bgTop);
+    });
+    connect(mPage, &DashPage::languageChanged, this, [this]() {
+        setWindowTitle(trT("ESC Monitor - BLDC 250 W, FOC không cảm biến",
+                           "ESC Monitor - BLDC 250 W, Sensorless FOC"));
+        relayout();
     });
     // Bố cục đổi kích thước tối thiểu (ví dụ lần đầu hiện một tab): tính lại tỉ lệ phóng
     mPage->installEventFilter(this);

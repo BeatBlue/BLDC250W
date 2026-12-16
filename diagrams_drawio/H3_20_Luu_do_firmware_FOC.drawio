@@ -1,5 +1,5 @@
 <mxfile host="Electron" type="device" version="24.7.17">
-  <diagram id="H3_20_Luu_do_firmware_VESC" name="H3_20_Luu_do_firmware_VESC">
+  <diagram id="H3_20_Luu_do_firmware_FOC" name="H3_20_Luu_do_firmware_FOC">
     <mxGraphModel dx="1200" dy="900" grid="1" gridSize="2" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="660" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -40,7 +40,7 @@
         <mxCell id="th1" value="&lt;b&gt;Luồng điều khiển &amp;amp; Bảo vệ (1 kHz)&lt;/b&gt;&lt;br&gt;Vòng PI tốc độ, máy trạng thái khởi động&lt;br&gt;Giám sát NTC (PA3), áp pin 10S (PC0)" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
           <mxGeometry x="412" y="314" width="336" height="94" as="geometry" />
         </mxCell>
-        <mxCell id="th2" value="&lt;b&gt;Luồng giao tiếp USB-CDC (20 Hz)&lt;/b&gt;&lt;br&gt;Nhận/giải mã khung lệnh VESC (CRC-16)&lt;br&gt;Gửi telemetry &amp;amp; thực thi Detect R&amp;amp;L / FOC" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
+        <mxCell id="th2" value="&lt;b&gt;Luồng giao tiếp USB-CDC (20 Hz)&lt;/b&gt;&lt;br&gt;Nhận/giải mã khung lệnh nhị phân (CRC-16)&lt;br&gt;Gửi telemetry &amp;amp; thực thi Detect R&amp;amp;L / FOC" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
           <mxGeometry x="412" y="434" width="336" height="94" as="geometry" />
         </mxCell>
         <mxCell id="th3" value="&lt;b&gt;Luồng Watchdog &amp;amp; Quản lý nguồn&lt;/b&gt;&lt;br&gt;Cập nhật LED (PB5/PB6), kiểm tra nút JP2&lt;br&gt;Lưu Flash &amp;amp; hạ PC12 khi tắt nguồn mềm" style="html=1;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;strokeWidth=1.2;fontSize=13;spacing=4;align=center;verticalAlign=middle;shadow=0;rounded=1;absoluteArcSize=1;arcSize=12;" vertex="1" parent="1">
